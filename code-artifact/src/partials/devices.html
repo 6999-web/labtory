@@ -1,0 +1,103 @@
+  <main id="devices-container" data-page-root="devices" class="hidden flex-1 w-full p-4 xl:p-6 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6 items-stretch overflow-y-auto">
+    <!-- Left Column: Space Panel & Devices Grid -->
+    <section class="flex flex-col gap-5">
+      <!-- Selector & Telemetry Board -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-4">
+        <div class="flex flex-col md:flex-row justify-between items-center border-b border-cyan-950 pb-3 gap-3">
+          <div class="flex items-center gap-3">
+            <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+              <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+              空间选择器
+            </h3>
+            <div class="flex gap-2">
+              <button onclick="selectSpace('310')" id="space-btn-310" class="space-select-btn px-4 py-1 text-xs font-bold rounded border border-cyan-400/40 text-cyan-300 bg-cyan-950/40 shadow-[0_0_8px_rgba(0,240,255,0.15)]">310 智能实验室</button>
+              <button onclick="selectSpace('401')" id="space-btn-401" class="space-select-btn px-4 py-1 text-xs font-bold rounded border border-transparent text-slate-400 hover:text-cyan-300">401 多功能会议室</button>
+              <button onclick="selectSpace('913')" id="space-btn-913" class="space-select-btn px-4 py-1 text-xs font-bold rounded border border-transparent text-slate-400 hover:text-cyan-300">913 协同会议室</button>
+            </div>
+          </div>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium uppercase">SPACE CONTROL PANEL</span>
+        </div>
+
+        <!-- Environmental Telemetry -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-3">
+            <div class="flex items-center gap-2 mb-1 text-[11px] text-slate-400">
+              <i class="fa-solid fa-temperature-three-quarters text-cyan-400 text-xs"></i>
+              <span>室内温度 (Temp)</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="env-temp" class="text-lg font-cyber font-black text-slate-100">22.4</span>
+              <span class="text-[9px] text-slate-400 font-cyber">°C</span>
+            </div>
+          </div>
+          <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-3">
+            <div class="flex items-center gap-2 mb-1 text-[11px] text-slate-400">
+              <i class="fa-solid fa-droplet text-blue-400 text-xs"></i>
+              <span>相对湿度 (Humi)</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="env-humi" class="text-lg font-cyber font-black text-slate-100">45.8</span>
+              <span class="text-[9px] text-slate-400 font-cyber">%RH</span>
+            </div>
+          </div>
+          <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-3">
+            <div class="flex items-center gap-2 mb-1 text-[11px] text-slate-400">
+              <i class="fa-solid fa-wind text-emerald-400 text-xs"></i>
+              <span>CO₂浓度 (CO₂)</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="env-co2" class="text-lg font-cyber font-black text-slate-100">412</span>
+              <span class="text-[9px] text-slate-400 font-cyber">ppm</span>
+            </div>
+          </div>
+          <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-3">
+            <div class="flex items-center gap-2 mb-1 text-[11px] text-slate-400">
+              <i class="fa-solid fa-bolt text-amber-400 text-xs animate-pulse"></i>
+              <span>实时负荷 (Load)</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="env-load" class="text-lg font-cyber font-black text-slate-100">1.84</span>
+              <span class="text-[9px] text-slate-400 font-cyber">kW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Device Matrix -->
+      <div id="device-control-matrix" class="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1 items-stretch">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Right Column: Command terminal & warnings -->
+    <section class="flex flex-col gap-5">
+      <!-- Warning Log Terminal -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3 flex-1">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            智能监控报警台
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">ALERTS TELEMETRY</span>
+        </div>
+        <div id="device-warnings-log" class="flex-1 bg-slate-950/70 border border-cyan-500/10 rounded-lg p-3 font-mono text-[9px] leading-relaxed text-slate-400 overflow-y-auto flex flex-col gap-1 max-h-[300px] lg:max-h-none">
+          <!-- Terminal log stream -->
+        </div>
+      </div>
+
+      <!-- Control Settings Panel -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3 h-[220px]">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            设备参数控制
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">TUNING CONSOLE</span>
+        </div>
+        <div id="device-tuning-details" class="flex-1 flex flex-col justify-center text-xs gap-3">
+          <!-- Tuning sliders -->
+          <p class="text-[10px] text-slate-500 text-center">点击设备卡片的“控制设置”按钮对特定设备进行调试</p>
+        </div>
+      </div>
+    </section>
+  </main>

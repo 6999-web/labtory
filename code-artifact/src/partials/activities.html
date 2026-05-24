@@ -1,0 +1,193 @@
+  <main id="activities-container" data-page-root="activities" class="hidden flex-1 w-full p-4 xl:p-6 grid grid-cols-1 lg:grid-cols-[280px_1fr_300px] gap-6 items-stretch overflow-y-auto">
+    <!-- Left Sidebar: Stats & Timeline & Heatmap -->
+    <section class="flex flex-col gap-5">
+      <!-- Activity Stats -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            风采概览
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">STATS</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-center">
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5">
+            <span class="text-[9px] text-slate-400 block">累计场次</span>
+            <span class="text-lg font-cyber font-black text-slate-100">72</span>
+          </div>
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5">
+            <span class="text-[9px] text-slate-400 block">参与人次</span>
+            <span class="text-lg font-cyber font-black text-slate-100">340+</span>
+          </div>
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5">
+            <span class="text-[9px] text-slate-400 block">满意度</span>
+            <span class="text-lg font-cyber font-black text-slate-100">98%</span>
+          </div>
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5">
+            <span class="text-[9px] text-slate-400 block">合作机构</span>
+            <span class="text-lg font-cyber font-black text-slate-100">12</span>
+          </div>
+        </div>
+        <div class="h-32 w-full relative mt-1">
+          <canvas id="activitiesCategoryChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Activity Heatmap Calendar -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            活跃度日历
+          </h3>
+          <span class="text-[9px] text-slate-500 font-cyber font-medium">HEATMAP</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center" id="activity-heatmap-grid">
+          <!-- Populated by JS -->
+        </div>
+        <div class="flex justify-between items-center text-[8px] text-slate-500 mt-1">
+          <span>少</span>
+          <div class="flex gap-0.5">
+            <span class="w-2 h-2 rounded-sm bg-cyan-950/30"></span>
+            <span class="w-2 h-2 rounded-sm bg-cyan-500/20"></span>
+            <span class="w-2 h-2 rounded-sm bg-cyan-500/40"></span>
+            <span class="w-2 h-2 rounded-sm bg-cyan-500/70"></span>
+            <span class="w-2 h-2 rounded-sm bg-cyan-400 shadow-[0_0_4px_rgba(0,240,255,0.7)]"></span>
+          </div>
+          <span>多</span>
+        </div>
+      </div>
+
+      <!-- Upcoming Events -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            即将进行
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber">CALENDAR</span>
+        </div>
+        <div class="flex flex-col gap-3 overflow-y-auto max-h-[120px] pr-1">
+          <div class="flex gap-2.5 items-start p-2 rounded bg-slate-950/40 border border-cyan-500/5">
+            <div class="w-8 h-8 rounded bg-cyan-500/10 border border-cyan-400/30 flex flex-col items-center justify-center font-cyber text-cyan-400 text-[10px] flex-shrink-0">
+              <span class="font-bold leading-none">28</span>
+              <span class="text-[7px] scale-90">5月</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-200 block line-clamp-1">基于大模型的知识图谱优化答辩</span>
+              <span class="text-[8px] text-slate-500 block mt-0.5">主讲: 陈建华 教授 | 913会议室</span>
+            </div>
+          </div>
+          <div class="flex gap-2.5 items-start p-2 rounded bg-slate-950/40 border border-cyan-500/5">
+            <div class="w-8 h-8 rounded bg-cyan-500/10 border border-cyan-400/30 flex flex-col items-center justify-center font-cyber text-cyan-400 text-[10px] flex-shrink-0">
+              <span class="font-bold leading-none">02</span>
+              <span class="text-[7px] scale-90">6月</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-200 block line-clamp-1">3D打印物理断口应力分析讲座</span>
+              <span class="text-[8px] text-slate-500 block mt-0.5">主讲: 李浩 副教授 | 310实验室</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Content: Grid wall -->
+    <section class="flex flex-col gap-5">
+      <!-- Filter controls -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterActivities('全部')" id="act-filter-全部" class="act-filter-btn px-3 py-1 rounded text-[11px] font-bold tracking-widest border border-cyan-400/40 text-cyan-300 bg-cyan-950/40 shadow-[0_0_8px_rgba(0,240,255,0.15)]">全部活动</button>
+          <button onclick="filterActivities('学术研讨')" id="act-filter-学术研讨" class="act-filter-btn px-3 py-1 rounded text-[11px] font-bold tracking-widest border border-transparent text-slate-400 hover:text-cyan-300">学术研讨</button>
+          <button onclick="filterActivities('团队建设')" id="act-filter-团队建设" class="act-filter-btn px-3 py-1 rounded text-[11px] font-bold tracking-widest border border-transparent text-slate-400 hover:text-cyan-300">团队建设</button>
+          <button onclick="filterActivities('学术交流')" id="act-filter-学术交流" class="act-filter-btn px-3 py-1 rounded text-[11px] font-bold tracking-widest border border-transparent text-slate-400 hover:text-cyan-300">学术交流</button>
+          <button onclick="filterActivities('科研攻坚')" id="act-filter-科研攻坚" class="act-filter-btn px-3 py-1 rounded text-[11px] font-bold tracking-widest border border-transparent text-slate-400 hover:text-cyan-300">科研攻坚</button>
+        </div>
+        <div class="relative w-full md:w-48">
+          <input id="act-search-input" type="text" placeholder="过滤风采活动..." oninput="searchActivities()" class="w-full bg-slate-950 border border-cyan-500/20 hover:border-cyan-400 outline-none rounded px-2.5 py-1 text-xs text-slate-200 placeholder-slate-500 transition-all" />
+        </div>
+      </div>
+
+      <!-- Feature Card Carousel / Hero Section -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col md:flex-row gap-4 items-center">
+        <div class="w-full md:w-48 h-28 bg-slate-950/80 border border-cyan-500/30 rounded relative flex-shrink-0 overflow-hidden flex items-center justify-center">
+          <div class="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,240,255,0.05)_50%)] bg-[length:100%_4px] opacity-30 pointer-events-none"></div>
+          <svg class="absolute inset-0 w-full h-full stroke-cyan-500/10 text-cyan-400/25" viewBox="0 0 200 110">
+            <circle cx="100" cy="55" r="45" fill="none" stroke="rgba(0, 240, 255, 0.08)" stroke-width="1" />
+            <circle cx="100" cy="55" r="25" fill="none" stroke="rgba(0, 240, 255, 0.08)" stroke-width="1" />
+            <line x1="100" y1="5" x2="100" y2="105" stroke="rgba(0, 240, 255, 0.08)" stroke-width="0.8" />
+            <line x1="10" y1="55" x2="190" y2="55" stroke="rgba(0, 240, 255, 0.08)" stroke-width="0.8" />
+            <path d="M 85,55 L 95,55 M 105,55 L 115,55 M 100,40 L 100,50 M 100,60 L 100,70" stroke="#00f0ff" stroke-width="1" />
+            <path d="M 10,75 Q 40,40 70,75 T 130,75 T 190,75" fill="none" stroke="rgba(0, 240, 255, 0.3)" stroke-width="1.2" class="flow-line" />
+          </svg>
+          <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded text-[7px] font-cyber font-bold tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30">置顶风采</span>
+          <span class="absolute top-2 right-2 text-[7px] text-red-500 font-cyber font-black tracking-wider flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span> • REC
+          </span>
+          <span class="absolute bottom-2 left-2 text-[7px] text-slate-500 font-cyber">CAM-310-PANORAMA</span>
+          <span class="absolute bottom-2 right-2 text-[7px] text-cyan-400/80 font-cyber tracking-widest font-bold">100% ONLINE</span>
+          <div class="text-[8px] font-cyber font-bold text-cyan-400/30 absolute left-4 top-1/2 -translate-y-1/2 flex flex-col gap-0.5 pointer-events-none">
+            <span>AZ: 184°</span>
+            <span>EL: 42°</span>
+          </div>
+        </div>
+        <div class="flex-1 flex flex-col gap-2">
+          <span class="text-[9px] text-cyan-400 font-cyber">2026.05.23 | 实验室控制大屏前</span>
+          <h4 class="text-xs font-bold text-slate-100 font-cyber">广西壮族自治区科技厅来访团莅临考察数字孪生平台</h4>
+          <p class="text-[10px] text-slate-400 leading-relaxed line-clamp-2">考察团听取了陈建华教授关于实验室数字中枢平台的运行报告，现场演示了多协作空间运行、设备遥测数据链以及AI助理小智的调度交互，获得了来访团领导的高度评价。</p>
+          <div class="text-right">
+            <button onclick="openActModal('act5')" class="text-[9px] font-bold text-cyan-400 hover:text-cyan-300 flex items-center justify-end gap-1 ml-auto font-cyber">查看完整详情 <i class="fa-solid fa-angle-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div id="activities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 flex-1 overflow-y-auto">
+        <!-- Cards -->
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Interactive Tag Cloud & Message wall -->
+    <section class="flex flex-col gap-5">
+      <!-- Trending Tag Cloud -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            风采热词云
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber">TRENDING</span>
+        </div>
+        <div class="flex flex-wrap gap-2 py-1.5" id="act-tag-cloud">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Message Wall -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3 flex-1">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            风采互动留言墙
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber">COMMENTS</span>
+        </div>
+        
+        <!-- List -->
+        <div id="act-comment-list" class="flex-1 overflow-y-auto flex flex-col gap-2.5 pr-1 max-h-[180px] lg:max-h-none">
+          <!-- Comments render here -->
+        </div>
+
+        <!-- Message Input -->
+        <div class="border-t border-cyan-950/60 pt-3 flex flex-col gap-2 mt-auto">
+          <div class="flex gap-2">
+            <input id="act-comment-username" type="text" placeholder="昵称" class="w-16 bg-slate-950 border border-cyan-500/20 hover:border-cyan-400 outline-none rounded px-2 py-1 text-[10px] text-slate-200 placeholder-slate-500 transition-all font-cyber" />
+            <input id="act-comment-text" type="text" placeholder="写下风采寄语或提问..." class="flex-1 bg-slate-950 border border-cyan-500/20 hover:border-cyan-400 outline-none rounded px-2 py-1 text-[10px] text-slate-200 placeholder-slate-500 transition-all font-cyber" />
+          </div>
+          <button onclick="postActivityComment()" class="w-full py-1 rounded bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-[10px] font-bold tracking-wider uppercase transition-all shadow-[0_0_8px_rgba(0,240,255,0.25)] flex items-center justify-center gap-1.5 font-cyber">
+            <i class="fa-solid fa-paper-plane text-[9px]"></i> POST COMMENT
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>

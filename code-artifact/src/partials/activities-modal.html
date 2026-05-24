@@ -1,0 +1,31 @@
+  <!-- Lightbox Modal for Activities -->
+  <div id="act-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-slate-900 border-2 border-cyan-500/50 rounded-xl max-w-2xl w-full mx-4 shadow-[0_0_35px_rgba(0,240,255,0.35)] relative overflow-hidden">
+      <div class="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-cyan-400"></div>
+      <div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-cyan-400"></div>
+      
+      <!-- Modal Header image / gradient -->
+      <div id="act-modal-cover" class="h-44 w-full bg-gradient-to-r from-blue-950 to-cyan-950 flex items-center justify-center relative border-b border-cyan-950">
+        <span id="act-modal-badge" class="absolute top-3 left-3 px-2 py-0.5 rounded text-[10px] font-cyber font-bold tracking-wider bg-blue-500/20 text-blue-400 border border-blue-500/30">类别</span>
+        <h3 id="act-modal-title" class="text-base font-bold text-slate-100 text-center px-6 font-cyber">活动标题</h3>
+      </div>
+      
+      <!-- Content -->
+      <div class="p-5 flex flex-col gap-4 text-xs">
+        <p id="act-modal-desc" class="text-slate-300 leading-relaxed font-sans text-justify">详细描述信息...</p>
+        
+        <div class="grid grid-cols-2 gap-3 bg-slate-950/40 p-3 rounded border border-cyan-500/10 text-[10px]">
+          <div><span class="text-slate-500 font-semibold">活动时间:</span> <span id="act-modal-time" class="text-slate-200">2026-05-19</span></div>
+          <div><span class="text-slate-500 font-semibold">活动地点:</span> <span id="act-modal-loc" class="text-slate-200">310智能实验室</span></div>
+          <div><span class="text-slate-500 font-semibold">参与成员:</span> <span id="act-modal-members" class="text-slate-200">秦振凯 教授 等</span></div>
+          <div><span class="text-slate-500 font-semibold">关联项目:</span> <span id="act-modal-project" class="text-cyan-400">多模态感知平台</span></div>
+        </div>
+      </div>
+      
+      <div class="flex justify-end p-4 border-t border-cyan-950 bg-slate-950/20">
+        <button onclick="closeActModal()" class="px-5 py-1.5 rounded bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold tracking-widest uppercase transition-all shadow-[0_0_10px_rgba(0,240,255,0.3)] font-cyber">
+          CLOSE
+        </button>
+      </div>
+    </div>
+  </div>

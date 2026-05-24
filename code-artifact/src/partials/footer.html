@@ -1,0 +1,52 @@
+  <footer class="w-full p-4 xl:p-6 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6 border-t border-cyan-950/40 bg-slate-950/40 mt-auto">
+    
+    <!-- LEFT FOOTER CONTENT (DYNAMICAL TAB CONTEXT POPULATED) -->
+    <div id="footer-left-content" class="w-full">
+      <!-- Carousel Slider or Info cards will render dynamically here to ensure perfect visual sync -->
+    </div>
+
+    <!-- AI 助手 (常驻右侧 - 340px) -->
+    <div id="ai-panel" class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col h-[280px]">
+      <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2 mb-2">
+        <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+          <i class="fa-solid fa-robot pulse-glow-cyan text-cyan-400"></i>
+          AI 助手 (小智)
+        </h3>
+        <span class="text-[9px] text-slate-500 font-cyber font-medium">GEMINI CORE v2.5</span>
+      </div>
+
+      <!-- Dialogue History -->
+      <div id="chat-history" class="flex-1 overflow-y-auto flex flex-col gap-2.5 mb-2 text-[11px] pr-1">
+        <div class="flex gap-2 items-start">
+          <div class="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-[10px] text-cyan-300 flex-shrink-0">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="bg-cyan-950/40 border border-cyan-500/15 rounded-r-lg rounded-bl-lg p-2.5 max-w-[85%] text-slate-200">
+            你好，我是智芯中心智能助理**小智**。我已经将实验室传感器与学术数据库全部连接。请随时向我提问当前设备状态或研究成果！
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick prompts -->
+      <div class="flex flex-wrap gap-1.5 mb-2 overflow-x-auto pb-1" id="quick-prompts">
+        <button onclick="askPresetQuestion('3D打印机现在能用吗？')" class="px-2.5 py-1 text-[9px] bg-slate-900/80 hover:bg-cyan-500/20 border border-cyan-500/20 hover:border-cyan-400 text-slate-300 rounded transition-all whitespace-nowrap font-medium">
+          <i class="fa-solid fa-circle-question mr-1 text-cyan-400"></i>3D打印机可用吗？
+        </button>
+        <button onclick="askPresetQuestion('913会议室目前空闲吗？')" class="px-2.5 py-1 text-[9px] bg-slate-900/80 hover:bg-cyan-500/20 border border-cyan-500/20 hover:border-cyan-400 text-slate-300 rounded transition-all whitespace-nowrap font-medium">
+          <i class="fa-solid fa-circle-question mr-1 text-cyan-400"></i>913空闲吗？
+        </button>
+        <button onclick="askPresetQuestion('本周实验室有哪些最新项目及成果进展？')" class="px-2.5 py-1 text-[9px] bg-slate-900/80 hover:bg-cyan-500/20 border border-cyan-500/20 hover:border-cyan-400 text-slate-300 rounded transition-all whitespace-nowrap font-medium">
+          <i class="fa-solid fa-circle-question mr-1 text-cyan-400"></i>最新研究成果？
+        </button>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="flex gap-1.5">
+        <input id="user-input" type="text" placeholder="向小智提问实验室运行/学术状态..." onkeydown="if(event.key === 'Enter') sendMessage()" class="flex-1 bg-slate-950 border border-cyan-500/30 hover:border-cyan-500/60 focus:border-cyan-400 outline-none rounded px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 transition-all" />
+        <button onclick="sendMessage()" class="w-8 h-8 rounded bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center transition-all shadow-[0_0_12px_rgba(0,240,255,0.4)]">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+  </footer>

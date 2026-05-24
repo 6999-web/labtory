@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实验室数智中枢平台 - 智芯实验室</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&family=Orbitron:wght=400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Microsoft YaHei', 'sans-serif'],
+            cyber: ['Orbitron', 'monospace'],
+          },
+          colors: {
+            cyberDark: '#020613',
+            cyberCard: 'rgba(6, 15, 37, 0.75)',
+            cyberBlue: '#00f0ff',
+            cyberGreen: '#00ff66',
+            cyberOrange: '#ff9d00',
+            cyberPurple: '#a855f7',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 极致科技感数字大屏背景 */
+    body {
+      background-color: #020512;
+      background-image: 
+        radial-gradient(circle at 50% 10%, rgba(16, 50, 100, 0.25) 0%, transparent 70%),
+        linear-gradient(rgba(14, 165, 233, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 20px 20px, 20px 20px;
+      position: relative;
+    }
+
+    /* 科幻扫描线 */
+    body::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 240, 255, 0.05) 50%);
+      z-index: 999;
+      background-size: 100% 4px;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* 极致霓虹边框与转角装甲切线效果 */
+    .cyber-glow-border {
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      box-shadow: 
+        0 0 15px rgba(0, 240, 255, 0.03), 
+        inset 0 0 15px rgba(0, 240, 255, 0.03);
+      backdrop-filter: blur(12px);
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cyber-glow-border:hover {
+      border-color: rgba(0, 240, 255, 0.5);
+      box-shadow: 
+        0 0 25px rgba(0, 240, 255, 0.12), 
+        inset 0 0 20px rgba(0, 240, 255, 0.06);
+    }
+    .cyber-glow-border::after {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px;
+      width: 8px; height: 8px;
+      border-top: 2px solid #00f0ff;
+      border-left: 2px solid #00f0ff;
+    }
+    .cyber-glow-border::before {
+      content: '';
+      position: absolute;
+      bottom: -1px; right: -1px;
+      width: 8px; height: 8px;
+      border-bottom: 2px solid #00f0ff;
+      border-right: 2px solid #00f0ff;
+    }
+
+    /* 数据流粒子线条 */
+    @keyframes flow {
+      to {
+        stroke-dashoffset: -40;
+      }
+    }
+    .flow-line {
+      stroke-dasharray: 8, 4;
+      animation: flow 1s linear infinite;
+    }
+
+    /* 呼吸脉冲特效 */
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.5; filter: drop-shadow(0 0 2px rgba(0,240,255,0.4)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(0,240,255,0.9)); }
+    }
+    .pulse-glow-cyan {
+      animation: pulse-glow 2s infinite ease-in-out;
+    }
+
+    /* 状态圆点扩散 */
+    .status-ping {
+      position: relative;
+    }
+    .status-ping::after {
+      content: '';
+      position: absolute;
+      width: 100%; height: 100%;
+      top: 0; left: 0;
+      border-radius: 50%;
+      animation: status-pulsate 1.6s infinite ease-out;
+    }
+    @keyframes status-pulsate {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    /* 顶部装饰梁 */
+    .header-beam {
+      clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+    }
+
+    /* 自定义美化滚动条 */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(2, 6, 19, 0.8);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.35);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.7);
+    }
+
+    /* 霓虹圆环旋转 */
+    @keyframes ring-rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .rotate-neon {
+      animation: ring-rotate 15s linear infinite;
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col overflow-x-hidden font-sans">
+
+  <!-- ================= TOP HUD HEADER ================= -->
+  <header class="relative z-10 w-full px-6 py-3 flex flex-col xl:flex-row items-center justify-between border-b border-cyan-900/30 bg-gradient-to-b from-slate-950/80 to-transparent">
+    
+    <!-- Left Logo & Brand -->
+    <div class="flex items-center gap-3 mb-3 xl:mb-0">
+      <div class="relative w-11 h-11 flex items-center justify-center border border-cyan-500/40 rounded-lg bg-cyan-950/30">
+        <!-- Hexagon Inner Logo -->
+        <svg class="w-8 h-8 text-cyan-400 animate-spin" style="animation-duration: 12s" viewBox="0 0 100 100">
+          <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="currentColor" stroke-width="4"/>
+          <circle cx="50" cy="50" r="15" fill="currentColor"/>
+        </svg>
+        <div class="absolute -top-0.5 -left-0.5 w-1.5 h-1.5 bg-cyan-400"></div>
+        <div class="absolute -bottom-0.5 -right-0.5 w-1.5 h-1.5 bg-cyan-400"></div>
+      </div>
+      <div>
+        <h2 class="text-lg font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-cyber">
+          智芯实验室 <span class="text-xs text-cyan-600 font-normal ml-1">ZHI XIN LAB</span>
+        </h2>
+        <div class="text-[9px] text-cyan-500/80 tracking-widest uppercase font-cyber">Intelligent Control & Brain Center</div>
+      </div>
+    </div>
+
+    <!-- Center Main Decorative Board -->
+    <div class="text-center mb-3 xl:mb-0 relative py-1 px-8">
+      <!-- Decorative bracket background -->
+      <div class="absolute inset-0 bg-cyan-950/20 header-beam border-b border-cyan-500/30 shadow-[0_0_15px_rgba(0,240,255,0.1)]"></div>
+      <div class="relative z-10">
+        <h1 class="text-xl md:text-2xl font-black tracking-widest bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-300 bg-clip-text text-transparent font-cyber">
+          实验室数智中枢平台
+        </h1>
+        <p class="text-[10px] text-cyan-400/80 mt-0.5 tracking-wider font-medium">
+          面向 310、401、913 多空间协同的智能实验室运行与展示系统
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Real-time Stats HUD -->
+    <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs">
+      <div class="flex items-center gap-1.5 px-3 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+        <span class="relative flex h-2 w-2 status-ping after:bg-emerald-400">
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="font-medium tracking-wider">系统正常</span>
+      </div>
+      <div class="flex items-center gap-1.5 px-3 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+        <span class="relative flex h-2 w-2 status-ping after:bg-cyan-400">
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+        </span>
+        <span id="ping-text" class="font-cyber font-semibold">12ms (网络良好)</span>
+      </div>
+      <div class="flex items-center gap-1.5 px-3 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400">
+        <i class="fa-solid fa-temperature-three-quarters animate-pulse"></i>
+        <span class="font-cyber font-semibold">22°C</span>
+      </div>
+      <div class="text-right pl-3 border-l border-cyan-950">
+        <div id="live-time" class="font-cyber font-bold text-cyan-400 text-sm tracking-widest drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]">10:28:36</div>
+        <div id="live-date" class="text-[9px] text-slate-400 tracking-wider font-semibold">2026-05-22 星期五</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TABS NAVIGATION MENU ================= -->
+  <nav class="relative z-10 px-6 py-1.5 flex flex-wrap justify-center gap-3 border-b border-cyan-950/40 bg-slate-950/40">
+    <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn px-6 py-1 rounded border transition-all text-xs font-bold tracking-widest border-cyan-400/60 text-cyan-300 bg-gradient-to-r from-cyan-950/80 to-blue-950/80 shadow-[0_0_12px_rgba(0,240,255,0.25)]">
+      <i class="fa-solid fa-chart-line mr-1.5"></i> 首页总览
+    </button>
+    <button onclick="switchTab('achievements')" id="tab-achievements" class="tab-btn px-6 py-1 rounded border transition-all text-xs font-bold tracking-widest border-cyan-400/20 text-slate-400 hover:text-cyan-300">
+      <i class="fa-solid fa-trophy mr-1.5"></i> 成果展示
+    </button>
+    <button onclick="alertModal('项目开发生命周期控制台载入中...')" class="px-5 py-1 rounded text-xs text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/20 transition-all font-semibold tracking-wider font-cyber">
+      <i class="fa-solid fa-folder-open mr-1.5"></i> 项目动态
+    </button>
+    <button onclick="alertModal('精彩学术风采/活动日志载入中...')" class="px-5 py-1 rounded text-xs text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/20 transition-all font-semibold tracking-wider">
+      <i class="fa-solid fa-star mr-1.5"></i> 活动风采
+    </button>
+    <button onclick="alertModal('智能空间全量节点传感器监控屏载入中...')" class="px-5 py-1 rounded text-xs text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/20 transition-all font-semibold tracking-wider">
+      <i class="fa-solid fa-network-wired mr-1.5"></i> 空间设备
+    </button>
+    <button onclick="focusAIChat()" class="px-5 py-1 rounded text-xs text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/20 transition-all font-semibold tracking-wider">
+      <i class="fa-solid fa-robot mr-1.5"></i> AI 助手
+    </button>
+  </nav>
+
+  <!-- ================= SUB TABS FOR ACHIEVEMENTS ================= -->
+  <div id="achievements-subnav" class="relative z-10 py-2 flex justify-center gap-2 border-b border-cyan-950/50 bg-slate-950/60 transition-all hidden">
+    <div class="text-[10px] text-cyan-500/80 absolute left-6 top-1/2 -translate-y-1/2 font-cyber tracking-widest hidden md:block">
+      ««« 成果展览 Sub-Center »»»
+    </div>
+    <button onclick="switchSubTab('exhibition')" id="subtab-exhibition" class="subtab-btn px-4 py-1 text-xs font-semibold rounded transition-all border border-cyan-400/40 text-cyan-300 bg-cyan-950/40 shadow-[0_0_8px_rgba(0,240,255,0.15)]">成果展览</button>
+    <button onclick="switchSubTab('papers')" id="subtab-papers" class="subtab-btn px-4 py-1 text-xs font-semibold rounded transition-all border border-transparent text-slate-400 hover:text-cyan-300">论文成果</button>
+    <button onclick="switchSubTab('patents')" id="subtab-patents" class="subtab-btn px-4 py-1 text-xs font-semibold rounded transition-all border border-transparent text-slate-400 hover:text-cyan-300">知识产权</button>
+    <button onclick="switchSubTab('competitions')" id="subtab-competitions" class="subtab-btn px-4 py-1 text-xs font-semibold rounded transition-all border border-transparent text-slate-400 hover:text-cyan-300">竞赛成果</button>
+    <button onclick="switchSubTab('projects')" id="subtab-projects" class="subtab-btn px-4 py-1 text-xs font-semibold rounded transition-all border border-transparent text-slate-400 hover:text-cyan-300">项目成果</button>
+  </div>
+
+  <!-- ================= SYSTEM DYNAMIC NOTIFICATION HUD ================= -->
+  <div class="px-6 pt-3 flex items-center justify-between">
+    <div class="flex items-center gap-2 text-[10px] text-cyan-400 bg-cyan-950/20 px-3 py-1 rounded border border-cyan-500/15">
+      <i class="fa-solid fa-bolt animate-bounce text-amber-400"></i>
+      <span class="font-cyber">EVENT LOG:</span>
+      <span id="sys-notification" class="text-slate-300 font-medium">空间中枢全景总览已加载。您可以通过左侧概览和中间的3D孪生蓝图实时掌控各区域运行指标。</span>
+    </div>
+    <div class="text-[9px] text-slate-500 uppercase tracking-widest font-cyber">Secure Network Tunnel #04-Active</div>
+  </div>
+
+
+  <!-- ======================================================================= -->
+  <!-- ========================= TABS 1: OVERVIEW TAB ======================== -->
+  <!-- ======================================================================= -->
+  <main id="overview-container" class="flex-1 w-full p-4 xl:p-6 grid grid-cols-1 lg:grid-cols-[340px_1fr_340px] gap-5 items-stretch overflow-y-auto">
+    
+    <!-- LEFT SIDEBAR -->
+    <section class="flex flex-col gap-5">
+      <!-- 数据概览 -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            数据概览
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">DATA OVERVIEW</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 relative group">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-6 h-6 rounded bg-blue-500/15 flex items-center justify-center text-cyan-400 text-xs">
+                <i class="fa-solid fa-cube"></i>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">项目总数</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-xl font-bold font-cyber text-slate-100">128</span>
+              <span class="text-[9px] text-emerald-400 font-medium"><i class="fa-solid fa-caret-up"></i> 8 本周</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 relative group">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-6 h-6 rounded bg-amber-500/15 flex items-center justify-center text-amber-400 text-xs">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">成果总数</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-xl font-bold font-cyber text-slate-100">356</span>
+              <span class="text-[9px] text-emerald-400 font-medium"><i class="fa-solid fa-caret-up"></i> 15 本周</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 relative group">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-6 h-6 rounded bg-purple-500/15 flex items-center justify-center text-purple-400 text-xs">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">活动数量</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-xl font-bold font-cyber text-slate-100">42</span>
+              <span class="text-[9px] text-emerald-400 font-medium"><i class="fa-solid fa-caret-up"></i> 6 本周</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 relative group">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-6 h-6 rounded bg-cyan-500/15 flex items-center justify-center text-cyan-400 text-xs">
+                <i class="fa-solid fa-microchip pulse-glow-cyan"></i>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">在线设备</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="stat-online-count" class="text-xl font-bold font-cyber text-slate-100">68</span>
+              <span id="stat-online-rate" class="text-[9px] text-amber-400 font-medium">85%</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 hover:bg-cyan-950/40 transition-all duration-300 col-span-2 relative">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-emerald-500/15 flex items-center justify-center text-emerald-400 text-xs">
+                  <i class="fa-solid fa-door-open"></i>
+                </div>
+                <span class="text-[11px] text-slate-400 font-medium">会议室状态</span>
+              </div>
+              <div class="text-[10px] text-slate-400">
+                使用中 <span id="stat-room-using" class="text-amber-400 font-cyber font-bold">2</span> 
+                &nbsp;空闲 <span id="stat-room-vacant" class="text-cyan-400 font-cyber font-bold">1</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span id="stat-room-ratio" class="text-xl font-bold font-cyber text-slate-100">2/3</span>
+              <span class="text-[9px] text-slate-500">已部署多空间高速智能连线协同</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 hover:bg-cyan-950/40 transition-all duration-300 col-span-2 relative">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-indigo-500/15 flex items-center justify-center text-indigo-400 text-xs">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <span class="text-[11px] text-slate-400 font-medium">本周动态</span>
+              </div>
+              <span class="text-[10px] text-cyan-400 font-bold font-cyber">更新 23 条</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span class="text-xl font-bold font-cyber text-slate-100">23</span>
+              <span class="text-[9px] text-slate-500">条实时记录归档已入链安全存证</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 成果统计与空间使用情况 -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            统计图表
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">STATISTICS & RUNTIME</span>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] text-slate-300 mb-2 flex items-center gap-1.5 font-semibold">
+            <i class="fa-solid fa-chart-column text-cyan-400"></i>
+            成果统计 (近6个月)
+          </h4>
+          <div class="h-32 w-full relative">
+            <canvas id="overviewAchievementsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="border-t border-cyan-950/40 pt-3">
+          <h4 class="text-[11px] text-slate-300 mb-2.5 flex items-center gap-1.5 font-semibold">
+            <i class="fa-solid fa-chart-pie text-cyan-400"></i>
+            空间使用情况 (今日)
+          </h4>
+          <div class="flex items-center justify-between gap-2">
+            <div class="h-28 w-28 relative flex-shrink-0">
+              <canvas id="overviewSpaceUsageChart"></canvas>
+            </div>
+            <div class="flex-1 text-[11px] flex flex-col gap-2 pl-3">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 text-slate-400 font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span>
+                  310实验室
+                </span>
+                <span class="font-cyber font-bold text-slate-200">53%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 text-slate-400 font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                  401会议室
+                </span>
+                <span class="font-cyber font-bold text-slate-200">30%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 text-slate-400 font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span>
+                  913会议室
+                </span>
+                <span class="font-cyber font-bold text-slate-200">17%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER GRAPHICS CONTAINER (3D Isometric Map) -->
+    <section class="flex flex-col gap-5">
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex-1 flex flex-col relative overflow-hidden min-h-[480px]">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2 mb-3">
+          <div class="flex items-center gap-3">
+            <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+              <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+              空间全景总览
+            </h3>
+            <div class="flex items-center gap-2.5 text-[9px] pl-3 border-l border-cyan-950/80 font-semibold text-slate-400">
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_#00ff66]"></span> 在线</span>
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_6px_#ff9d00]"></span> 使用中</span>
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]"></span> 空闲</span>
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> 离线</span>
+            </div>
+          </div>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">SPATIAL DIGITAL TWIN</span>
+        </div>
+
+        <!-- Floating Room Detail Tooltip Popup -->
+        <div id="room-detail-popup" class="absolute top-14 left-4 z-20 bg-slate-950/95 border border-cyan-500/50 rounded-lg p-3.5 text-xs w-52 opacity-0 pointer-events-none transition-all duration-300 shadow-[0_0_20px_rgba(0,240,255,0.25)]">
+          <h4 id="popup-title" class="font-bold text-cyan-400 mb-1.5 border-b border-cyan-900 pb-1 flex items-center justify-between">
+            <span>室名</span>
+            <span class="text-[8px] bg-cyan-500/10 text-cyan-400 px-1 rounded font-cyber">ROOM STAT</span>
+          </h4>
+          <div class="flex flex-col gap-1.5 text-slate-300 text-[10px]" id="popup-content"></div>
+          <div class="mt-2 text-[8px] text-slate-500 text-right border-t border-cyan-900/40 pt-1 font-cyber">CLICK GRAPHIC TO FLIP STATE</div>
+        </div>
+
+        <!-- SVG 3D Blueprint Plan -->
+        <div id="blueprint-container" class="flex-1 w-full flex items-center justify-center relative bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.1),transparent_75%)]">
+          <svg viewBox="0 0 850 480" class="w-full h-full max-h-[460px] select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="overviewSvgGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+                <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(0, 240, 255, 0.025)" stroke-width="0.7"/>
+              </pattern>
+              <filter id="overviewHologram" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="1.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#overviewSvgGrid)" />
+
+            <!-- Connecting Corridors/Lines -->
+            <g stroke="rgba(0, 240, 255, 0.35)" stroke-width="2.5" fill="none">
+              <path d="M 280,180 L 530,180" class="flow-line stroke-cyan-400" filter="url(#overviewHologram)"/>
+              <path d="M 280,210 L 400,320" class="flow-line stroke-cyan-400" filter="url(#overviewHologram)"/>
+              <path d="M 530,210 L 410,320" class="flow-line stroke-cyan-400" filter="url(#overviewHologram)"/>
+            </g>
+
+            <!-- Room 310 -->
+            <g id="map-room-310" class="cursor-pointer group">
+              <polygon points="120,170 280,90 350,170 190,250" fill="rgba(0, 240, 255, 0.04)" stroke="rgba(0, 240, 255, 0.4)" stroke-width="1.5" class="transition-all duration-300 group-hover:fill-cyan-500/10 group-hover:stroke-cyan-300" />
+              <line x1="120" y1="170" x2="120" y2="120" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="280" y1="90" x2="280" y2="40" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="350" y1="170" x2="350" y2="120" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="190" y1="250" x2="190" y2="200" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <polygon points="120,120 280,40 350,120 190,200" fill="none" stroke="rgba(0, 240, 255, 0.2)" stroke-width="1" />
+              <polygon points="170,165 240,130 270,160 200,195" fill="none" stroke="rgba(0,240,255,0.15)" stroke-width="1" />
+              <g transform="translate(235, 120)">
+                <rect x="-45" y="-12" width="90" height="24" rx="4" fill="rgba(2,6,19,0.9)" stroke="rgba(0,240,255,0.6)" stroke-width="1" />
+                <text text-anchor="middle" y="5" fill="#e2e8f0" font-size="11" font-weight="bold">310 实验室</text>
+              </g>
+
+              <!-- Device Interactive Nodes in 310 -->
+              <g id="node-310-screen" class="cursor-pointer" onclick="toggleDeviceState('310-screen')">
+                <circle cx="190" cy="150" r="4.5" id="bulb-310-screen" fill="#00ff66" />
+                <rect x="174" y="128" width="32" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-310-screen" stroke-width="0.8" />
+                <text text-anchor="middle" x="190" y="137" fill="#00ff66" id="text-310-screen" font-size="8" class="font-bold">大屏</text>
+              </g>
+              <g id="node-310-robot" class="cursor-pointer" onclick="toggleDeviceState('310-robot')">
+                <circle cx="290" cy="160" r="4.5" id="bulb-310-robot" fill="#00ff66" />
+                <rect x="272" y="138" width="36" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-310-robot" stroke-width="0.8" />
+                <text text-anchor="middle" x="290" y="147" fill="#00ff66" id="text-310-robot" font-size="8" class="font-bold">机器人</text>
+              </g>
+              <g id="node-310-camera" class="cursor-pointer" onclick="toggleDeviceState('310-camera')">
+                <circle cx="150" cy="200" r="4.5" id="bulb-310-camera" fill="#00ff66" />
+                <rect x="132" y="178" width="36" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-310-camera" stroke-width="0.8" />
+                <text text-anchor="middle" x="150" y="187" fill="#00ff66" id="text-310-camera" font-size="8" class="font-bold">摄像头</text>
+              </g>
+              <g id="node-310-printer" class="cursor-pointer" onclick="toggleDeviceState('310-printer')">
+                <circle cx="240" cy="200" r="4.5" id="bulb-310-printer" fill="#ff9d00" class="pulse-glow-cyan" />
+                <rect x="216" y="178" width="48" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#ff9d00" id="rect-310-printer" stroke-width="0.8" />
+                <text text-anchor="middle" x="240" y="187" fill="#ff9d00" id="text-310-printer" font-size="8" class="font-bold">3D打印机</text>
+              </g>
+            </g>
+
+            <!-- Room 401 -->
+            <g id="map-room-401" class="cursor-pointer group">
+              <polygon points="495,170 655,90 725,170 565,250" fill="rgba(0, 240, 255, 0.04)" stroke="rgba(0, 240, 255, 0.4)" stroke-width="1.5" class="transition-all duration-300 group-hover:fill-cyan-500/10 group-hover:stroke-cyan-300" />
+              <line x1="495" y1="170" x2="495" y2="120" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="655" y1="90" x2="655" y2="40" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="725" y1="170" x2="725" y2="120" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="565" y1="250" x2="565" y2="200" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <polygon points="495,120 655,40 725,120 565,200" fill="none" stroke="rgba(0, 240, 255, 0.2)" stroke-width="1" />
+              <polygon points="570,165 620,140 650,165 600,190" fill="none" stroke="rgba(0,240,255,0.12)" stroke-width="1" />
+              <g transform="translate(610, 120)">
+                <rect x="-45" y="-12" width="90" height="24" rx="4" fill="rgba(2,6,19,0.9)" stroke="rgba(0,240,255,0.6)" stroke-width="1" />
+                <text text-anchor="middle" y="5" fill="#e2e8f0" font-size="11" font-weight="bold">401 会议室</text>
+              </g>
+
+              <!-- Device Interactive Nodes in 401 -->
+              <g id="node-401-screen" class="cursor-pointer" onclick="toggleDeviceState('401-screen')">
+                <circle cx="610" cy="150" r="4.5" id="bulb-401-screen" fill="#00ff66" />
+                <rect x="594" y="128" width="32" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-401-screen" stroke-width="0.8" />
+                <text text-anchor="middle" x="610" y="137" fill="#00ff66" id="text-401-screen" font-size="8" class="font-bold">大屏</text>
+              </g>
+              <g id="node-401-terminal" class="cursor-pointer" onclick="toggleDeviceState('401-terminal')">
+                <circle cx="610" cy="200" r="4.5" id="bulb-401-terminal" fill="#ff9d00" />
+                <rect x="586" y="178" width="48" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#ff9d00" id="rect-401-terminal" stroke-width="0.8" />
+                <text text-anchor="middle" x="610" y="187" fill="#ff9d00" id="text-401-terminal" font-size="8" class="font-bold">会议终端</text>
+              </g>
+              <g id="node-401-camera" class="cursor-pointer" onclick="toggleDeviceState('401-camera')">
+                <circle cx="680" cy="180" r="4.5" id="bulb-401-camera" fill="#00ff66" />
+                <rect x="662" y="158" width="36" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-401-camera" stroke-width="0.8" />
+                <text text-anchor="middle" x="680" y="167" fill="#00ff66" id="text-401-camera" font-size="8" class="font-bold">摄像头</text>
+              </g>
+            </g>
+
+            <!-- Room 913 -->
+            <g id="map-room-913" class="cursor-pointer group">
+              <polygon points="305,320 495,250 595,330 405,400" fill="rgba(0, 240, 255, 0.04)" stroke="rgba(0, 240, 255, 0.4)" stroke-width="1.5" class="transition-all duration-300 group-hover:fill-cyan-500/10 group-hover:stroke-cyan-300" />
+              <line x1="305" y1="320" x2="305" y2="270" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="495" y1="250" x2="495" y2="200" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="595" y1="330" x2="595" y2="280" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="405" y1="400" x2="405" y2="350" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <polygon points="305,270 495,200 595,280 405,360" fill="none" stroke="rgba(0, 240, 255, 0.2)" stroke-width="1" />
+              <ellipse cx="450" cy="320" rx="40" ry="18" fill="none" stroke="rgba(0,240,255,0.12)" stroke-width="1" />
+              <g transform="translate(450, 280)">
+                <rect x="-45" y="-12" width="90" height="24" rx="4" fill="rgba(2,6,19,0.9)" stroke="rgba(0,240,255,0.6)" stroke-width="1" />
+                <text text-anchor="middle" y="5" fill="#e2e8f0" font-size="11" font-weight="bold">913 会议室</text>
+              </g>
+
+              <!-- Device Interactive Nodes in 913 -->
+              <g id="node-913-screen" class="cursor-pointer" onclick="toggleDeviceState('913-screen')">
+                <circle cx="540" cy="310" r="4.5" id="bulb-913-screen" fill="#00f0ff" />
+                <rect x="524" y="288" width="32" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00f0ff" id="rect-913-screen" stroke-width="0.8" />
+                <text text-anchor="middle" x="540" y="297" fill="#00f0ff" id="text-913-screen" font-size="8" class="font-bold">大屏</text>
+              </g>
+              <g id="node-913-terminal" class="cursor-pointer" onclick="toggleDeviceState('913-terminal')">
+                <circle cx="450" cy="350" r="4.5" id="bulb-913-terminal" fill="#00f0ff" />
+                <rect x="426" y="328" width="48" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00f0ff" id="rect-913-terminal" stroke-width="0.8" />
+                <text text-anchor="middle" x="450" y="337" fill="#00f0ff" id="text-913-terminal" font-size="8" class="font-bold">会议终端</text>
+              </g>
+              <g id="node-913-camera" class="cursor-pointer" onclick="toggleDeviceState('913-camera')">
+                <circle cx="360" cy="330" r="4.5" id="bulb-913-camera" fill="#00ff66" />
+                <rect x="342" y="308" width="36" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-913-camera" stroke-width="0.8" />
+                <text text-anchor="middle" x="360" y="317" fill="#00ff66" id="text-913-camera" font-size="8" class="font-bold">摄像头</text>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Floating Map Interactive Buttons -->
+          <div class="absolute bottom-4 left-4 flex flex-col gap-2">
+            <button onclick="mapZoom('in')" class="w-8 h-8 rounded-md bg-slate-900/90 hover:bg-cyan-500/20 text-slate-300 border border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center transition-all shadow-lg">
+              <i class="fa-solid fa-plus text-xs"></i>
+            </button>
+            <button onclick="mapZoom('out')" class="w-8 h-8 rounded-md bg-slate-900/90 hover:bg-cyan-500/20 text-slate-300 border border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center transition-all shadow-lg">
+              <i class="fa-solid fa-minus text-xs"></i>
+            </button>
+          </div>
+
+          <div class="absolute bottom-4 right-4">
+            <button onclick="toggleFullScreen()" class="px-3.5 py-1.5 rounded-md bg-slate-900/90 hover:bg-cyan-500/20 text-slate-300 border border-cyan-500/30 hover:border-cyan-400 text-xs font-semibold flex items-center gap-2 transition-all shadow-lg">
+              <i class="fa-solid fa-expand"></i>
+              <span>全屏查看</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR -->
+    <section class="flex flex-col gap-5">
+      <!-- 项目动态 -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            项目动态
+          </h3>
+          <button onclick="alertModal('项目开发生命周期控制台载入中...')" class="text-[10px] text-cyan-500 hover:text-cyan-300 font-semibold">
+            更多 <i class="fa-solid fa-chevron-right text-[8px]"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-3 max-h-[230px] overflow-y-auto pr-1">
+          <div class="flex flex-col gap-1.5 bg-slate-950/40 p-2.5 rounded border border-cyan-500/5 hover:border-cyan-500/20 transition-all">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]"></span>
+                <span class="text-[11px] font-bold text-slate-200">智能巡检机器人研发</span>
+              </div>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-cyber font-medium">进行中</span>
+            </div>
+            <p class="text-[10px] text-slate-400">完成算法优化与场景测试</p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-slate-950 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-full rounded-full" style="width: 72%"></div>
+              </div>
+              <span class="text-[9px] font-cyber text-cyan-400">72%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5 bg-slate-950/40 p-2.5 rounded border border-cyan-500/5 hover:border-cyan-500/20 transition-all">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_6px_#ff9d00]"></span>
+                <span class="text-[11px] font-bold text-slate-200">实验室环境监测系统</span>
+              </div>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 font-cyber font-medium">待联调</span>
+            </div>
+            <p class="text-[10px] text-slate-400">硬件联调与数窗对接中</p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-slate-950 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-amber-400 h-full rounded-full" style="width: 45%"></div>
+              </div>
+              <span class="text-[9px] font-cyber text-amber-400">45%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5 bg-slate-950/40 p-2.5 rounded border border-cyan-500/5 hover:border-cyan-500/20 transition-all">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]"></span>
+                <span class="text-[11px] font-bold text-slate-200">AI视觉识别平台</span>
+              </div>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-cyber font-medium">进行中</span>
+            </div>
+            <p class="text-[10px] text-slate-400">模型训练与集成完成</p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-slate-950 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-full rounded-full" style="width: 90%"></div>
+              </div>
+              <span class="text-[9px] font-cyber text-cyan-400">90%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 设备状态 -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            设备状态
+          </h3>
+          <button onclick="alertModal('智能空间全量节点传感器监控屏载入中...')" class="text-[10px] text-cyan-500 hover:text-cyan-300 font-semibold">
+            更多 <i class="fa-solid fa-chevron-right text-[8px]"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-2 max-h-[175px] overflow-y-auto pr-1" id="device-status-list">
+          <!-- State Engine will render items dynamically here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ======================================================================= -->
+  <!-- ===================== TABS 2: ACHIEVEMENTS CONTAINER ================== -->
+  <!-- ======================================================================= -->
+  <div id="achievements-container" class="hidden flex-1 w-full p-4 xl:p-6 flex flex-col gap-5 overflow-y-auto">
+    
+    <!-- ==================== [SUB-TAB 1]: 成果展览 (Exhibition Overview) ==================== -->
+    <div id="view-exhibition" class="sub-view-section flex flex-col gap-5">
+      <!-- Top Overview Counters -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-3 flex items-center justify-between relative">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
+              <i class="fa-solid fa-cubes animate-pulse"></i>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 font-medium">成果总数</div>
+              <div class="text-xl font-bold font-cyber text-slate-100">1,356</div>
+            </div>
+          </div>
+          <div class="text-right text-[9px]">
+            <span class="text-emerald-400 font-bold block"><i class="fa-solid fa-caret-up"></i> 128</span>
+            <span class="text-slate-500 block">较上月 (10.44%)</span>
+          </div>
+        </div>
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-3 flex items-center justify-between relative">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-blue-500/10 border border-blue-400/30 flex items-center justify-center text-blue-400 text-xl">
+              <i class="fa-solid fa-file-invoice"></i>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 font-medium">论文成果</div>
+              <div class="text-xl font-bold font-cyber text-slate-100">468</div>
+            </div>
+          </div>
+          <div class="text-right text-[9px]">
+            <span class="text-emerald-400 font-bold block"><i class="fa-solid fa-caret-up"></i> 56</span>
+            <span class="text-slate-500 block">较上月 (13.59%)</span>
+          </div>
+        </div>
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-3 flex items-center justify-between relative">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 font-medium">专利软著</div>
+              <div class="text-xl font-bold font-cyber text-slate-100">362</div>
+            </div>
+          </div>
+          <div class="text-right text-[9px]">
+            <span class="text-emerald-400 font-bold block"><i class="fa-solid fa-caret-up"></i> 38</span>
+            <span class="text-slate-500 block">较上月 (11.72%)</span>
+          </div>
+        </div>
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-3 flex items-center justify-between relative">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xl">
+              <i class="fa-solid fa-trophy animate-bounce"></i>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 font-medium">竞赛获奖</div>
+              <div class="text-xl font-bold font-cyber text-slate-100">246</div>
+            </div>
+          </div>
+          <div class="text-right text-[9px]">
+            <span class="text-emerald-400 font-bold block"><i class="fa-solid fa-caret-up"></i> 26</span>
+            <span class="text-slate-500 block">较上月 (11.82%)</span>
+          </div>
+        </div>
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-3 flex items-center justify-between relative">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-purple-500/10 border border-purple-400/30 flex items-center justify-center text-purple-400 text-xl">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 font-medium">项目成果</div>
+              <div class="text-xl font-bold font-cyber text-slate-100">280</div>
+            </div>
+          </div>
+          <div class="text-right text-[9px]">
+            <span class="text-emerald-400 font-bold block"><i class="fa-solid fa-caret-up"></i> 8</span>
+            <span class="text-slate-500 block">较上月 (2.94%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Layout for Exhibition Sub-tab -->
+      <div class="grid grid-cols-1 lg:grid-cols-[300px_1fr_300px] gap-5 items-stretch">
+        <div class="flex flex-col gap-5">
+          <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-4">
+            <div class="border-b border-cyan-950 pb-2 flex items-center justify-between">
+              <span class="text-xs font-bold text-cyan-400"><span class="w-1 h-3.5 bg-cyan-400 inline-block mr-1"></span> 成果分类概览</span>
+              <span class="text-[9px] text-slate-500 font-cyber">DISTRIBUTION</span>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <div class="h-28 w-28 relative">
+                <canvas id="exhListDonutChart"></canvas>
+              </div>
+              <div class="flex-1 flex flex-col gap-1.5 pl-2 text-[10px]">
+                <div class="flex justify-between items-center"><span class="text-slate-400">● 论文成果</span><span class="font-bold text-slate-200">468 (34.5%)</span></div>
+                <div class="flex justify-between items-center"><span class="text-slate-400">● 专利软著</span><span class="font-bold text-slate-200">362 (26.7%)</span></div>
+                <div class="flex justify-between items-center"><span class="text-slate-400">● 竞赛获奖</span><span class="font-bold text-slate-200">246 (18.1%)</span></div>
+                <div class="flex justify-between items-center"><span class="text-slate-400">● 项目成果</span><span class="font-bold text-slate-200">280 (20.7%)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+            <div class="border-b border-cyan-950 pb-2 flex items-center justify-between">
+              <span class="text-xs font-bold text-cyan-400"><span class="w-1 h-3.5 bg-cyan-400 inline-block mr-1"></span> 类别趋势(近6个月)</span>
+              <span class="text-[9px] text-slate-500 font-cyber">TREND CURVES</span>
+            </div>
+            <div class="h-44 w-full relative">
+              <canvas id="exhListLineChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col relative overflow-hidden justify-center items-center">
+          <!-- Cyber Core Association Medallion -->
+          <div class="relative w-72 h-72 flex items-center justify-center">
+            <div class="absolute inset-0 rotate-neon border-2 border-dashed border-cyan-500/25 rounded-full"></div>
+            <div class="absolute inset-4 rotate-neon border border-cyan-500/10 rounded-full" style="animation-direction: reverse;"></div>
+            <div class="absolute inset-12 bg-cyan-950/40 rounded-full flex flex-col items-center justify-center border-2 border-cyan-500/50 shadow-[0_0_25px_rgba(0,240,255,0.4)]">
+              <i class="fa-solid fa-atom text-cyan-400 text-3xl animate-spin" style="animation-duration: 10s"></i>
+              <div class="text-xs font-bold text-slate-100 mt-2 tracking-widest">智芯实验室</div>
+              <div class="text-[9px] text-cyan-400 font-cyber font-medium uppercase mt-0.5">AI Innovation Club</div>
+              <div class="text-[8px] text-slate-400 tracking-wider">智慧创新协会</div>
+            </div>
+          </div>
+
+          <!-- Float hotspots -->
+          <div class="absolute top-6 left-6 flex gap-2.5 items-center p-2 rounded bg-slate-950/40 border border-cyan-500/10 hover:border-cyan-500/30 cursor-pointer" onclick="switchSubTab('papers')">
+            <div class="w-7 h-7 bg-blue-500/20 rounded flex items-center justify-center text-blue-400 text-xs"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="text-[10px]">
+              <span class="block text-slate-400 font-bold">最新代表论文</span>
+              <span class="block text-[8px] text-cyan-500">IEEE Transactions...</span>
+            </div>
+          </div>
+          <div class="absolute top-6 right-6 flex gap-2.5 items-center p-2 rounded bg-slate-950/40 border border-cyan-500/10 hover:border-cyan-500/30 cursor-pointer" onclick="switchSubTab('patents')">
+            <div class="w-7 h-7 bg-emerald-500/20 rounded flex items-center justify-center text-emerald-400 text-xs"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="text-[10px]">
+              <span class="block text-slate-400 font-bold">最新授权专利</span>
+              <span class="block text-[8px] text-emerald-500">一种实验室智能感知...</span>
+            </div>
+          </div>
+          <div class="absolute bottom-6 left-6 flex gap-2.5 items-center p-2 rounded bg-slate-950/40 border border-cyan-500/10 hover:border-cyan-500/30 cursor-pointer" onclick="switchSubTab('competitions')">
+            <div class="w-7 h-7 bg-amber-500/20 rounded flex items-center justify-center text-amber-400 text-xs"><i class="fa-solid fa-award"></i></div>
+            <div class="text-[10px]">
+              <span class="block text-slate-400 font-bold">国家一等奖</span>
+              <span class="block text-[8px] text-amber-500">智能技术创新大赛</span>
+            </div>
+          </div>
+          <div class="absolute bottom-6 right-6 flex gap-2.5 items-center p-2 rounded bg-slate-950/40 border border-cyan-500/10 hover:border-cyan-500/30 cursor-pointer" onclick="alertModal('实验室智慧运维平台系统已于本周完成全面测试并上线')">
+            <div class="w-7 h-7 bg-purple-500/20 rounded flex items-center justify-center text-purple-400 text-xs"><i class="fa-solid fa-box-open"></i></div>
+            <div class="text-[10px]">
+              <span class="block text-slate-400 font-bold">最新上线项目</span>
+              <span class="block text-[8px] text-purple-500">智慧运维管理平台</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+          <div class="border-b border-cyan-950 pb-2 flex items-center justify-between">
+            <span class="text-xs font-bold text-cyan-400"><span class="w-1.5 h-3.5 bg-cyan-400 inline-block mr-1"></span> 最新成果动态</span>
+            <span class="text-[9px] text-slate-500 font-cyber">REALTIME FEED</span>
+          </div>
+          <div class="flex-1 overflow-y-auto flex flex-col gap-3 max-h-[380px] pr-1">
+            <div class="p-2 bg-slate-950/30 rounded border border-cyan-500/5 hover:border-cyan-500/15 flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-blue-500/10 flex items-center justify-center text-blue-400 text-xs"><i class="fa-solid fa-file-pdf"></i></div>
+                <div>
+                  <span class="block text-[11px] font-bold text-slate-200 truncate max-w-[150px]">多模态实验环境感知优化方法</span>
+                  <span class="block text-[9px] text-slate-400">论文成果 · 2026-05-20</span>
+                </div>
+              </div>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">已录用</span>
+            </div>
+            <div class="p-2 bg-slate-950/30 rounded border border-cyan-500/5 hover:border-cyan-500/15 flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xs"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                  <span class="block text-[11px] font-bold text-slate-200 truncate max-w-[150px]">一种实验室环境智能感知系统</span>
+                  <span class="block text-[9px] text-slate-400">专利成果 · 2026-05-18</span>
+                </div>
+              </div>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">已授权</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom timeline -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="border-b border-cyan-950 pb-2">
+          <span class="text-xs font-bold text-cyan-400"><span class="w-1.5 h-3.5 bg-cyan-400 inline-block mr-1"></span> 近期代表成果时间轴</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative py-3">
+          <div class="flex gap-3 bg-slate-950/40 p-3 rounded-lg border border-cyan-500/10 hover:border-cyan-400/30 transition-all">
+            <div class="text-3xl font-black font-cyber text-cyan-400 flex flex-col justify-center">01</div>
+            <div>
+              <span class="text-[9px] font-cyber text-cyan-500 font-bold block">2026.03 论文录用</span>
+              <span class="text-[11px] text-slate-200 font-bold block mt-0.5">多模态实验环境优化方法研究</span>
+              <span class="text-[9px] text-slate-400 block mt-0.5">IEEE TII 期刊正式录用</span>
+            </div>
+          </div>
+          <div class="flex gap-3 bg-slate-950/40 p-3 rounded-lg border border-cyan-500/10 hover:border-cyan-400/30 transition-all">
+            <div class="text-3xl font-black font-cyber text-cyan-400 flex flex-col justify-center">02</div>
+            <div>
+              <span class="text-[9px] font-cyber text-cyan-500 font-bold block">2026.04 软著登记</span>
+              <span class="text-[11px] text-slate-200 font-bold block mt-0.5">实验室智能巡检管理系统V2.0</span>
+              <span class="text-[9px] text-slate-400 block mt-0.5">国家版权局登记证书已领</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== [SUB-TAB 2]: 论文成果 (Papers Tab) ==================== -->
+    <div id="view-papers" class="sub-view-section hidden flex-col gap-5">
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+        <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-2.5">
+          <span class="text-[10px] text-slate-400 block">论文总数</span>
+          <div class="flex justify-between items-baseline mt-1">
+            <span class="text-xl font-bold font-cyber text-slate-200">18</span>
+            <span class="text-[8px] text-emerald-400 font-bold">+3 (20%)</span>
+          </div>
+        </div>
+        <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-2.5">
+          <span class="text-[10px] text-slate-400 block">SCI一区</span>
+          <div class="flex justify-between items-baseline mt-1">
+            <span class="text-xl font-bold font-cyber text-slate-200">2</span>
+            <span class="text-[8px] text-emerald-400 font-bold">+1 (100%)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[300px_1fr_360px] gap-5 items-stretch">
+        <div class="flex flex-col gap-5">
+          <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+            <div class="border-b border-cyan-950 pb-2 flex justify-between">
+              <span class="text-xs font-bold text-cyan-400">论文级别统计</span>
+              <span class="text-[9px] text-slate-500 font-cyber">LEVEL STATS</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="h-28 w-28 relative">
+                <canvas id="paperGradeChart"></canvas>
+              </div>
+              <div class="flex-1 flex flex-col gap-1 text-[9px] pl-2">
+                <div class="flex justify-between"><span class="text-slate-400">● SCI论文</span><span class="font-bold">6 (33.3%)</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">● EI论文</span><span class="font-bold">5 (27.8%)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Paper showcase -->
+        <div class="flex flex-col gap-5">
+          <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+            <div class="border-b border-cyan-950 pb-1.5 flex justify-between text-[11px]">
+              <span class="text-cyan-400 font-bold font-cyber">IEEE TRANSACTIONS ON INDUSTRIAL INFORMATICS</span>
+              <span class="text-slate-400">DOI: 10.1109/TII.2025.1204567</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_180px] gap-4">
+              <div class="p-3 bg-slate-900/60 rounded border border-cyan-500/10 flex flex-col gap-2">
+                <h4 id="active-paper-title" class="text-xs font-bold text-slate-100 leading-tight">Multimodal Perception and Optimization for Intelligent Collaborative Management in Smart Laboratories</h4>
+                <p id="active-paper-authors" class="text-[9px] text-slate-400">Zhenkai Qin, Hao Li, Xinyu Wang, Mingchao Zhao, and Jianhua Chen</p>
+                <div class="text-[9px] text-slate-300 bg-slate-950/50 p-2 rounded border border-cyan-500/5 leading-relaxed">
+                  <strong>Abstract:</strong> Smart laboratories require multimodal sensors, real-time analytics, and efficient resource scheduling to avoid collisions and reduce energy wastage...
+                </div>
+              </div>
+              <div class="text-[10px] flex flex-col gap-2 bg-cyan-950/15 p-2.5 rounded border border-cyan-500/10">
+                <div class="flex justify-between border-b border-cyan-950/40 pb-1"><span class="text-slate-400">第一作者</span><span id="active-paper-author-detail" class="font-bold text-slate-200">秦振凯 等</span></div>
+                <div class="flex justify-between border-b border-cyan-950/40 pb-1"><span class="text-slate-400">分区</span><span class="text-cyan-400 font-bold">SCI 一区</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">状态</span><span class="px-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded">已发表</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Paper Search List -->
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+          <div class="border-b border-cyan-950 pb-2">
+            <span class="text-xs font-bold text-cyan-400"><span class="w-1.5 h-3.5 bg-cyan-400 inline-block mr-1"></span> 论文成果列表</span>
+          </div>
+          <div class="relative">
+            <input id="paper-search-input" type="text" placeholder="输入题目或作者过滤..." oninput="filterPapersList()" class="w-full bg-slate-950 border border-cyan-500/20 hover:border-cyan-400 outline-none rounded px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 transition-all" />
+          </div>
+          <div class="flex-1 overflow-y-auto max-h-[360px]">
+            <table class="w-full text-left border-collapse text-[10px]">
+              <thead>
+                <tr class="border-b border-cyan-950 text-slate-400">
+                  <th class="py-1.5">题目</th>
+                  <th class="py-1.5">分区</th>
+                  <th class="py-1.5 text-right font-cyber">时间</th>
+                </tr>
+              </thead>
+              <tbody id="papers-table-body" class="divide-y divide-cyan-950/40"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== [SUB-TAB 3]: 知识产权 (IP Tab) ==================== -->
+    <div id="view-patents" class="sub-view-section hidden flex-col gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-[300px_1fr_360px] gap-5 items-stretch">
+        <div class="flex flex-col gap-5">
+          <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+            <div class="border-b border-cyan-950 pb-2 flex justify-between">
+              <span class="text-xs font-bold text-cyan-400">知识产权类型</span>
+              <span class="text-[9px] text-slate-500 font-cyber">TYPE STATS</span>
+            </div>
+            <div class="h-28 w-28 mx-auto relative">
+              <canvas id="ipTypeChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+          <div class="border-b border-cyan-950 pb-1.5">
+            <span class="text-xs font-bold text-cyan-400">软件著作权 / 发明专利大图</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_80px] gap-3">
+            <div class="p-4 rounded bg-slate-900 border border-cyan-500/20 relative text-center min-h-[250px] flex flex-col justify-between">
+              <div class="border-b border-cyan-950 pb-2">
+                <h4 class="text-xs font-bold text-slate-100 tracking-wider">计算机软件著作权登记证书</h4>
+              </div>
+              <div class="text-left py-4 pl-4 border-l border-cyan-500/25">
+                <span class="text-[11px] block">成果名称：<strong id="active-cert-name" class="text-cyan-400">智芯方舟教育服务运营平台 V1.0</strong></span>
+                <span class="text-[11px] block mt-1">证书编号：<span id="active-cert-number" class="text-amber-400 font-cyber">2026SR0135689</span></span>
+              </div>
+              <div class="flex justify-between items-center text-[9px] border-t border-cyan-950 pt-2">
+                <span>国家版权局登记证书发证</span>
+                <div class="w-10 h-10 rounded-full border border-red-500/40 text-red-500 flex items-center justify-center text-[8px] rotate-12">印章</div>
+              </div>
+            </div>
+
+            <!-- Thumbnail Selection -->
+            <div class="flex flex-row md:flex-col justify-between gap-1">
+              <div onclick="selectCertificate('310-printer')" class="cert-thumb-btn cursor-pointer p-1.5 rounded bg-cyan-950/30 border border-cyan-400/40 flex flex-col items-center gap-1">
+                <i class="fa-solid fa-scroll text-cyan-400 text-sm"></i>
+                <span class="text-[8px]">证书 1</span>
+              </div>
+              <div onclick="selectCertificate('310-robot')" class="cert-thumb-btn cursor-pointer p-1.5 rounded bg-cyan-950/10 border border-transparent flex flex-col items-center gap-1 opacity-60 hover:opacity-100">
+                <i class="fa-solid fa-scroll text-emerald-400 text-sm"></i>
+                <span class="text-[8px]">证书 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side IP list -->
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+          <div class="border-b border-cyan-950 pb-2">
+            <span class="text-xs font-bold text-cyan-400"><span class="w-1.5 h-3.5 bg-cyan-400 inline-block mr-1"></span> 产权资产列表</span>
+          </div>
+          <div class="relative">
+            <input id="ip-search-input" type="text" placeholder="搜索专利或软著编号..." oninput="filterIPList()" class="w-full bg-slate-950 border border-cyan-500/20 hover:border-cyan-400 outline-none rounded px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 transition-all" />
+          </div>
+          <div class="flex-1 overflow-y-auto max-h-[360px]">
+            <table class="w-full text-left border-collapse text-[10px]">
+              <thead>
+                <tr class="border-b border-cyan-950 text-slate-400">
+                  <th class="py-1.5">资产名称</th>
+                  <th class="py-1.5">类型</th>
+                  <th class="py-1.5 text-right font-cyber">登记时间</th>
+                </tr>
+              </thead>
+              <tbody id="ip-table-body" class="divide-y divide-cyan-950/40"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== [SUB-TAB 4]: 竞赛成果 (Competitions Tab) ==================== -->
+    <div id="view-competitions" class="sub-view-section hidden flex-col gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-[300px_1fr_360px] gap-5 items-stretch">
+        <div class="flex flex-col gap-5">
+          <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+            <div class="border-b border-cyan-950 pb-2">
+              <span class="text-xs font-bold text-cyan-400">级别统计</span>
+            </div>
+            <div class="h-28 w-28 mx-auto relative">
+              <canvas id="compGradeChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Winner Showcase -->
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+          <div class="border-b border-cyan-950 pb-1.5 flex justify-between items-center">
+            <span class="text-xs font-bold text-cyan-400">赛事最高一等奖荣誉</span>
+            <span class="text-[8px] bg-amber-500/10 text-amber-400 px-1.5 rounded">NATIONAL CHAMPION</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-[130px_1fr] gap-4">
+            <div class="p-3 bg-slate-900 border border-amber-500/30 rounded text-center relative flex flex-col justify-between">
+              <span class="text-[9px] text-amber-400 font-bold block">全国一等奖</span>
+              <p class="text-[10px] my-3 leading-relaxed">在2025全国大学生智能技术创新大赛中斩获桂冠</p>
+              <span class="text-[8px] text-slate-500">中国人工智能学会发证</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="w-full h-24 bg-slate-950 rounded border border-cyan-500/10 flex items-center justify-center">
+                <svg class="w-full h-full stroke-cyan-500/10 text-cyan-400/25" viewBox="0 0 200 60">
+                  <circle cx="100" cy="30" r="12" fill="rgba(14,165,233,0.3)" />
+                  <text x="100" y="33" text-anchor="middle" font-size="8" fill="#00f0ff">团队一等奖合影</text>
+                </svg>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[9px] bg-slate-950/40 p-2 rounded">
+                <div><span class="text-slate-400">参赛：</span><span class="text-slate-200">多模态感知系统</span></div>
+                <div><span class="text-slate-400">指导：</span><span class="text-cyan-400">王教授</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Competitions list -->
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+          <div class="border-b border-cyan-950 pb-2">
+            <span class="text-xs font-bold text-cyan-400"><span class="w-1.5 h-3.5 bg-cyan-400 inline-block mr-1"></span> 竞赛历年列表</span>
+          </div>
+          <div class="relative">
+            <input id="comp-search-input" type="text" placeholder="输入名称搜奖杯..." oninput="filterCompList()" class="w-full bg-slate-950 border border-cyan-500/20 hover:border-cyan-400 outline-none rounded px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 transition-all" />
+          </div>
+          <div class="flex-1 overflow-y-auto max-h-[360px]">
+            <table class="w-full text-left border-collapse text-[10px]">
+              <thead>
+                <tr class="border-b border-cyan-950 text-slate-400">
+                  <th class="py-1.5">比赛名称</th>
+                  <th class="py-1.5">奖项</th>
+                  <th class="py-1.5 text-right font-cyber">时间</th>
+                </tr>
+              </thead>
+              <tbody id="comp-table-body" class="divide-y divide-cyan-950/40"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== [SUB-TAB 5]: 项目成果 (Projects Tab) ==================== -->
+    <div id="view-projects" class="sub-view-section hidden flex-col gap-5">
+      <!-- Top Overview Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+        <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-2.5">
+          <span class="text-[10px] text-slate-400 block">立项总数</span>
+          <div class="flex justify-between items-baseline mt-1">
+            <span class="text-xl font-bold font-cyber text-slate-200">128项</span>
+            <span class="text-[8px] text-emerald-400 font-bold">+5 (4.0%)</span>
+          </div>
+        </div>
+        <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-2.5">
+          <span class="text-[10px] text-slate-400 block">国家级课题</span>
+          <div class="flex justify-between items-baseline mt-1">
+            <span class="text-xl font-bold font-cyber text-slate-200">12项</span>
+            <span class="text-[8px] text-emerald-400 font-bold">+1 (9.0%)</span>
+          </div>
+        </div>
+        <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-2.5">
+          <span class="text-[10px] text-slate-400 block">省部级项目</span>
+          <div class="flex justify-between items-baseline mt-1">
+            <span class="text-xl font-bold font-cyber text-slate-200">34项</span>
+            <span class="text-[8px] text-emerald-400 font-bold">+3 (9.6%)</span>
+          </div>
+        </div>
+        <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-2.5">
+          <span class="text-[10px] text-slate-400 block">企业横向课题</span>
+          <div class="flex justify-between items-baseline mt-1">
+            <span class="text-xl font-bold font-cyber text-slate-200">48项</span>
+            <span class="text-[8px] text-emerald-400 font-bold">+2 (4.3%)</span>
+          </div>
+        </div>
+        <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-2.5">
+          <span class="text-[10px] text-slate-400 block">科研总经费</span>
+          <div class="flex justify-between items-baseline mt-1">
+            <span class="text-xl font-bold font-cyber text-slate-200">1,280万</span>
+            <span class="text-[8px] text-emerald-400 font-bold">+120万 (10.3%)</span>
+          </div>
+        </div>
+        <div class="bg-cyan-950/20 border border-cyan-500/10 rounded-lg p-2.5">
+          <span class="text-[10px] text-slate-400 block">结题合格率</span>
+          <div class="flex justify-between items-baseline mt-1">
+            <span class="text-xl font-bold font-cyber text-slate-200">96.5%</span>
+            <span class="text-[8px] text-emerald-400 font-bold">+0.3%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Tri-column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-[300px_1fr_360px] gap-5 items-stretch">
+        <!-- Left charts: project categories & pipeline statuses -->
+        <div class="flex flex-col gap-5">
+          <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+            <div class="border-b border-cyan-950 pb-2 flex justify-between">
+              <span class="text-xs font-bold text-cyan-400">项目级别构成</span>
+              <span class="text-[9px] text-slate-500 font-cyber">LEVEL COMP</span>
+            </div>
+            <div class="h-28 w-28 mx-auto relative">
+              <canvas id="projTypeChart"></canvas>
+            </div>
+            <div class="flex justify-around text-[9px] text-slate-400 mt-1">
+              <span>● 国家级 (12)</span>
+              <span>● 省部级 (34)</span>
+              <span>● 横向 (48)</span>
+            </div>
+          </div>
+
+          <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+            <div class="border-b border-cyan-950 pb-2 flex justify-between">
+              <span class="text-xs font-bold text-cyan-400">项目研发状态分布</span>
+              <span class="text-[9px] text-slate-500 font-cyber">PIPELINE</span>
+            </div>
+            <div class="h-32 w-full relative">
+              <canvas id="projStatusChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Detailed Interactive Project Gantt & Metadata -->
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-4">
+          <div class="border-b border-cyan-950 pb-1.5 flex justify-between items-center">
+            <span class="text-xs font-bold text-cyan-400">中枢项目孪生数据视图</span>
+            <span id="active-proj-badge" class="text-[8px] bg-cyan-500/10 text-cyan-400 px-1.5 rounded border border-cyan-500/25">ACTIVE VIEW</span>
+          </div>
+
+          <div class="flex flex-col gap-3.5">
+            <!-- Project metadata row -->
+            <div class="p-3.5 rounded bg-slate-900 border border-cyan-500/20 relative shadow-md">
+              <h4 id="active-proj-name" class="text-sm font-bold text-slate-100 leading-tight mb-2">项目名称加载中...</h4>
+              <div class="grid grid-cols-2 gap-y-2 gap-x-4 text-[10px] text-slate-300">
+                <div><span class="text-slate-500 font-semibold">课题负责人:</span> <span id="active-proj-leader" class="text-slate-200">加载中</span></div>
+                <div><span class="text-slate-500 font-semibold">项目类别:</span> <span id="active-proj-type" class="text-cyan-400 font-bold">加载中</span></div>
+                <div><span class="text-slate-500 font-semibold">立项经费:</span> <span id="active-proj-budget" class="text-amber-400 font-cyber font-bold">加载中</span></div>
+                <div><span class="text-slate-500 font-semibold">项目周期:</span> <span id="active-proj-date" class="text-slate-200 font-cyber">加载中</span></div>
+              </div>
+            </div>
+
+            <!-- Tech badges -->
+            <div>
+              <span class="text-[10px] text-slate-400 block mb-1">主核心技术栈 (Tech Stack)：</span>
+              <div id="active-proj-tech" class="flex flex-wrap gap-1.5">
+                <!-- Javascript will inject technology labels -->
+              </div>
+            </div>
+
+            <!-- Abstract -->
+            <div class="p-3 bg-slate-950/50 rounded border border-cyan-500/10">
+              <span class="text-[10px] text-slate-500 block mb-1">成果简述 (Project Abstract)：</span>
+              <p id="active-proj-abstract" class="text-[10px] text-slate-300 leading-relaxed">简述内容加载中...</p>
+            </div>
+
+            <!-- Project Milestone / Gantt Flow (Perfected design) -->
+            <div class="border-t border-cyan-950/60 pt-3">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-[10px] text-slate-400">项目当前进度与关键里程碑：</span>
+                <span id="active-proj-progress-text" class="text-xs font-cyber font-black text-cyan-400">75%</span>
+              </div>
+              <div class="w-full bg-slate-950 h-2.5 rounded-full overflow-hidden border border-cyan-500/15 p-[1px] mb-4">
+                <div id="active-proj-progress-bar" class="bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 75%"></div>
+              </div>
+
+              <!-- Interactive Milestone Timeline nodes -->
+              <div class="grid grid-cols-4 gap-2 text-center text-[9px] relative">
+                <!-- node 1 -->
+                <div id="mile-step-1" class="flex flex-col items-center opacity-40 transition-all duration-300">
+                  <div class="w-5 h-5 rounded-full flex items-center justify-center bg-slate-900 border border-slate-700 text-[8px] text-slate-400 mb-1 font-bold">01</div>
+                  <span class="font-bold text-slate-300">立项评估</span>
+                </div>
+                <!-- node 2 -->
+                <div id="mile-step-2" class="flex flex-col items-center opacity-40 transition-all duration-300">
+                  <div class="w-5 h-5 rounded-full flex items-center justify-center bg-slate-900 border border-slate-700 text-[8px] text-slate-400 mb-1 font-bold">02</div>
+                  <span class="font-bold text-slate-300">算法开发</span>
+                </div>
+                <!-- node 3 -->
+                <div id="mile-step-3" class="flex flex-col items-center opacity-40 transition-all duration-300">
+                  <div class="w-5 h-5 rounded-full flex items-center justify-center bg-slate-900 border border-slate-700 text-[8px] text-slate-400 mb-1 font-bold">03</div>
+                  <span class="font-bold text-slate-300">物理孪生</span>
+                </div>
+                <!-- node 4 -->
+                <div id="mile-step-4" class="flex flex-col items-center opacity-40 transition-all duration-300">
+                  <div class="w-5 h-5 rounded-full flex items-center justify-center bg-slate-900 border border-slate-700 text-[8px] text-slate-400 mb-1 font-bold">04</div>
+                  <span class="font-bold text-slate-300">验收评估</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side searchable list of projects -->
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+          <div class="border-b border-cyan-950 pb-2">
+            <span class="text-xs font-bold text-cyan-400"><span class="w-1.5 h-3.5 bg-cyan-400 inline-block mr-1"></span> 研发项目成果列表</span>
+          </div>
+          <div class="relative">
+            <input id="proj-search-input" type="text" placeholder="搜索项目、负责人、技术栈..." oninput="filterProjList()" class="w-full bg-slate-950 border border-cyan-500/20 hover:border-cyan-400 outline-none rounded px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 transition-all" />
+          </div>
+          <div class="flex-1 overflow-y-auto max-h-[360px] pr-1">
+            <table class="w-full text-left border-collapse text-[10px]">
+              <thead>
+                <tr class="border-b border-cyan-950 text-slate-400">
+                  <th class="py-1.5">项目课题名称</th>
+                  <th class="py-1.5">负责人</th>
+                  <th class="py-1.5 text-right font-cyber">经费/状态</th>
+                </tr>
+              </thead>
+              <tbody id="projects-table-body" class="divide-y divide-cyan-950/40">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ================= BOTTOM ROW LAYOUT (ADAPTIVE BOTTOM CONTAINER) ================= -->
+  <footer class="w-full p-4 xl:p-6 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-5 border-t border-cyan-950/40 bg-slate-950/40 mt-auto">
+    
+    <!-- LEFT FOOTER CONTENT (DYNAMICAL TAB CONTEXT POPULATED) -->
+    <div id="footer-left-content" class="w-full">
+      <!-- Carousel Slider or Info cards will render dynamically here to ensure perfect visual sync -->
+    </div>
+
+    <!-- AI 助手 (常驻右侧 - 340px) -->
+    <div id="ai-panel" class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col h-[280px]">
+      <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2 mb-2">
+        <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+          <i class="fa-solid fa-robot pulse-glow-cyan text-cyan-400"></i>
+          AI 助手 (小智)
+        </h3>
+        <span class="text-[9px] text-slate-500 font-cyber font-medium">GEMINI CORE v2.5</span>
+      </div>
+
+      <!-- Dialogue History -->
+      <div id="chat-history" class="flex-1 overflow-y-auto flex flex-col gap-2.5 mb-2 text-[11px] pr-1">
+        <div class="flex gap-2 items-start">
+          <div class="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-[10px] text-cyan-300 flex-shrink-0">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="bg-cyan-950/40 border border-cyan-500/15 rounded-r-lg rounded-bl-lg p-2.5 max-w-[85%] text-slate-200">
+            你好，我是智芯中心智能助理**小智**。我已经将实验室传感器与学术数据库全部连接。请随时向我提问当前设备状态或研究成果！
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick prompts -->
+      <div class="flex flex-wrap gap-1.5 mb-2 overflow-x-auto pb-1" id="quick-prompts">
+        <button onclick="askPresetQuestion('3D打印机现在能用吗？')" class="px-2.5 py-1 text-[9px] bg-slate-900/80 hover:bg-cyan-500/20 border border-cyan-500/20 hover:border-cyan-400 text-slate-300 rounded transition-all whitespace-nowrap font-medium">
+          <i class="fa-solid fa-circle-question mr-1 text-cyan-400"></i>3D打印机可用吗？
+        </button>
+        <button onclick="askPresetQuestion('913会议室目前空闲吗？')" class="px-2.5 py-1 text-[9px] bg-slate-900/80 hover:bg-cyan-500/20 border border-cyan-500/20 hover:border-cyan-400 text-slate-300 rounded transition-all whitespace-nowrap font-medium">
+          <i class="fa-solid fa-circle-question mr-1 text-cyan-400"></i>913空闲吗？
+        </button>
+        <button onclick="askPresetQuestion('本周实验室有哪些最新项目及成果进展？')" class="px-2.5 py-1 text-[9px] bg-slate-900/80 hover:bg-cyan-500/20 border border-cyan-500/20 hover:border-cyan-400 text-slate-300 rounded transition-all whitespace-nowrap font-medium">
+          <i class="fa-solid fa-circle-question mr-1 text-cyan-400"></i>最新研究成果？
+        </button>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="flex gap-1.5">
+        <input id="user-input" type="text" placeholder="向小智提问实验室运行/学术状态..." onkeydown="if(event.key === 'Enter') sendMessage()" class="flex-1 bg-slate-950 border border-cyan-500/30 hover:border-cyan-500/60 focus:border-cyan-400 outline-none rounded px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 transition-all" />
+        <button onclick="sendMessage()" class="w-8 h-8 rounded bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center transition-all shadow-[0_0_12px_rgba(0,240,255,0.4)]">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- ================= SYSTEM HUD POPUP MODAL ================= -->
+  <div id="alert-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-slate-900 border-2 border-cyan-500/50 rounded-xl p-5 max-w-sm w-full mx-4 shadow-[0_0_35px_rgba(0,240,255,0.35)] relative">
+      <div class="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-cyan-400"></div>
+      <div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-cyan-400"></div>
+      <div class="flex items-center gap-3 mb-3 text-cyan-400">
+        <i class="fa-solid fa-circle-nodes text-2xl animate-pulse"></i>
+        <h4 class="font-bold text-xs tracking-widest uppercase font-cyber">HUD Message System</h4>
+      </div>
+      <p id="alert-message" class="text-xs text-slate-300 mb-4 leading-relaxed font-sans">通知文本载入中...</p>
+      <div class="flex justify-end">
+        <button onclick="closeModal()" class="px-5 py-1.5 rounded bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold tracking-widest uppercase transition-all shadow-[0_0_10px_rgba(0,240,255,0.3)]">
+          CONFIRM
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT SYSTEM ENGINE ================= -->
+  <script>
+    const apiKey = ""; 
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-lab-center';
+    const modelName = "gemini-2.5-flash-preview-09-2025";
+    const API_BASE = "http://127.0.0.1:8000";
+
+    // ================= GLOBAL CHART INSTANCES STORE (FIXES THE REFERENCEERROR) =================
+    let chartInstances = {};
+
+    // ================= PAPERS / PATENTS / COMPS DATABASE =================
+    let papersDatabase = [
+      { id: 'p1', title: 'Multimodal Perception and Optimization for Intelligent Collaborative Management in Smart Laboratories', author: '秦振凯 等', type: 'SCI 一区', date: '2026-05', authors: 'Zhenkai Qin, Hao Li, Xinyu Wang, Mingchao Zhao, and Jianhua Chen', abstract: 'Smart laboratories require multimodal sensors, real-time analytics, and efficient resource scheduling to avoid collisions and reduce energy wastage. We propose a cyber-physical architecture using graph neural networks to optimize spatial utilization.' },
+      { id: 'p2', title: '基于数字孪生的实验室设备状态感知与预测维护方法', author: '李浩 等', type: 'SCI 二区', date: '2026-04', authors: 'Hao Li, Zhenkai Qin, et al.', abstract: '提出一种面向工业4.0高校科研试验大楼核心设施的数字孪生故障早期干预与主动预警模型。该方案大大降低了大型科研仪器的非计划停机风险。' },
+      { id: 'p3', title: '面向教学实验的智能资源调度与优化方法研究', author: '王欣宇 等', type: 'EI 核心', date: '2026-03', authors: 'Xinyu Wang, Jianhua Chen, et al.', abstract: '针对高校教务排课与实操演练场景，通过深度强化学习对试验台位资源进行了秒级分配，使得场地整体利用率显著提高。' },
+      { id: 'p4', title: '多模态数据融合的实验室安全风险识别方法', author: '赵明超 等', type: '中文核心', date: '2026-02', authors: 'Mingchao Zhao, Hao Li, et al.', abstract: '基于多通道神经网络，实现温湿度、红外人体成像、气体浓度等指标的特征级关联。能自动对漏电、气体泄漏等初级隐患作出快速等级研判。' },
+      { id: 'p5', title: '实验室环境质量多源感知与舒适度评估方法', author: '陈建华 等', type: 'EI 核心', date: '2026-01', authors: 'Jianhua Chen, Zhenkai Qin, et al.', abstract: '使用高密度温湿度计、气压计在试验大厅内组成多源无线传感器感知网，基于熵权温湿指数模型自适应调控暖通空调系统送风量。' }
+    ];
+
+    let ipDatabase = [
+      { id: 'ip1', name: '智芯方舟教育服务运营平台 V1.0', type: '软件著作权', code: '2026SR0135689', date: '2026-05', author: '智芯实验室团队' },
+      { id: 'ip2', name: '多模态体协同调度平台', type: '软件著作权', code: '2026SR0112471', date: '2026-04', author: '智芯实验室团队' },
+      { id: 'ip3', name: '知识融合生成系统', type: '软件著作权', code: '2026SR0098362', date: '2026-03', author: '智芯软件组' },
+      { id: 'ip4', name: '智能实验室环境感知方法及系统', type: '发明专利', code: 'CN2026102458', date: '2026-05', author: '秦振凯, 李浩' },
+      { id: 'ip5', name: '实验室空间智能化管理系统', type: '发明专利', code: 'CN2026101935', date: '2026-04', author: '王欣宇, 赵明超' }
+    ];
+
+    let compDatabase = [
+      { name: '全国大学生智能技术创新大赛2025', prize: '一等奖', level: '国家级', date: '2025-04-20', status: '已获奖' },
+      { name: '中国大学生计算机设计大赛2025', prize: '二等奖', level: '国家级', date: '2025-04-12', status: '已归档' },
+      { name: '"挑战杯"大学生课外学术科技作品竞赛', prize: '三等奖', level: '国家级', date: '2025-03-28', status: '已公示' },
+      { name: '全国大学生软件创新大赛', prize: '一等奖', level: '省级', date: '2025-05-10', status: '已获奖' },
+      { name: '广东省大学生人工智能挑战赛', prize: '二等奖', level: '省级', date: '2025-04-18', status: '已归档' },
+      { name: '广东省"互联网+"大学生创新创业大赛', prize: '银奖', level: '省级', date: '2025-05-05', status: '已公示' }
+    ];
+
+    // ================= NEW PROJECTS DATABASE =================
+    let projectsDatabase = [
+      { id: 'proj1', name: '面向多模态协同管理的智能实验室系统研发', leader: '秦振凯 教授', type: '国家级课题', budget: '240.0万', date: '2024 - 2026', status: '进行中', progress: 75, tech: ['GNN', 'IoT Sensors', 'Digital Twin', 'ROS'], abstract: '本项目旨在利用数字孪生、多模态智能感知和强化学习算法，突破高校大型科研实验室设备调度低效、安全隐患感知迟钝的瓶颈，实现实验室物理空间与数字中控的秒级同步与最优流控管理。' },
+      { id: 'proj2', name: '基于边缘计算的工业级3D打印协同制造系统', leader: '李浩 副教授', type: '横向课题', budget: '85.0万', date: '2025 - 2026', status: '进行中', progress: 60, tech: ['Edge Computing', 'ROS', 'Web3', 'Additive Mfg'], abstract: '针对高分子新材料打印任务的远程高并发和长周期高精准控制需求，开发边缘网关协同调度算法，保障多终端3D打印机在长时段复杂环境下的成型物理硬度与表面质量。' },
+      { id: 'proj3', name: '多协作机器人安全感知与避障决策控制平台', leader: '王欣宇 博士', type: '省部级项目', budget: '50.0万', date: '2025 - 2027', status: '进行中', progress: 40, tech: ['RL', 'LiDAR', 'ROS2', 'YOLOv8'], abstract: '研究并开发搭载于六轴协作机械臂的近场高密度点云避障算法，通过快速动作捕捉和时空轨迹寻优规划，实现实验室内机器人与科学研究人员高安全、低延时的零距离协作交互。' },
+      { id: 'proj4', name: '高灵敏多源环境监测安全物联网平台', leader: '赵明超 工程师', type: '企业自研课题', budget: '15.0万', date: '2025 - 2025', status: '已结题', progress: 100, tech: ['Zigbee', 'ESP32', 'Grafana', 'LoRaWAN'], abstract: '基于LoRa和Zigbee混合局域网，部署覆盖温湿度、有害气体、过流负载等多维无源物联探头，构建实时环境监测网络，通过轻量化微服务中控提供毫秒级灾难报警响应。' },
+      { id: 'proj5', name: '学术大数据跨域挖掘与知识图谱生成平台', leader: '陈建华 教授', type: '省部级项目', budget: '45.0万', date: '2024 - 2025', status: '已结题', progress: 100, tech: ['NLP', 'Neo4j', 'Transformers', 'KG'], abstract: '针对跨学科科研成果归档与科学价值客观评价，应用深度大语言模型和图神经网络技术，自动抽取海量成果间的引用与协同贡献关系，生成动态学术图谱。' }
+    ];
+
+    let activePaper = papersDatabase[0];
+    let activeIP = ipDatabase[0];
+    let activeProject = projectsDatabase[0];
+
+    function syncDatabaseGlobals() {
+      window.papersDatabase = papersDatabase;
+      window.ipDatabase = ipDatabase;
+      window.compDatabase = compDatabase;
+      window.projectsDatabase = projectsDatabase;
+      window.activePaper = activePaper;
+      window.activeIP = activeIP;
+      window.activeProject = activeProject;
+    }
+
+    function refreshAchievementDataViews() {
+      activePaper = papersDatabase[0] || activePaper;
+      activeIP = ipDatabase[0] || activeIP;
+      activeProject = projectsDatabase[0] || activeProject;
+      syncDatabaseGlobals();
+
+      if (activePaper?.id) selectPaper(activePaper.id);
+      if (activeIP?.id) selectIP(activeIP.id);
+      if (activeProject?.id) selectProject(activeProject.id);
+      renderAllTables();
+    }
+
+    async function loadBackendData() {
+      try {
+        const response = await fetch(`${API_BASE}/api/screen-data`);
+        if (!response.ok) {
+          throw new Error(`Failed to load screen data: ${response.status} ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        papersDatabase = data.papersDatabase || papersDatabase;
+        ipDatabase = data.ipDatabase || ipDatabase;
+        compDatabase = data.compDatabase || compDatabase;
+        projectsDatabase = data.projectsDatabase || projectsDatabase;
+
+        refreshAchievementDataViews();
+      } catch (error) {
+        syncDatabaseGlobals();
+        console.error("Failed to load backend data, using local fallback data.", error);
+      }
+    }
+    syncDatabaseGlobals();
+
+    // ================= REAL-TIME DEVICE DIGITAL TWIN STATE ENGINE =================
+    const deviceTwinState = {
+      '310-screen': { name: '大屏控制系统', location: '310实验室', status: '在线', icon: 'fa-display', colorClass: 'text-emerald-400', hexColor: '#00ff66' },
+      '310-robot': { name: '六轴协作机器人', location: '310实验室', status: '在线', icon: 'fa-robot', colorClass: 'text-emerald-400', hexColor: '#00ff66' },
+      '310-camera': { name: '全景智能摄像头', location: '310实验室', status: '在线', icon: 'fa-video', colorClass: 'text-emerald-400', hexColor: '#00ff66' },
+      '310-printer': { name: '工业级3D打印机', location: '310实验室', status: '使用中', icon: 'fa-print', colorClass: 'text-amber-400', hexColor: '#ff9d00' },
+      '401-screen': { name: '中心大屏投影', location: '401会议室', status: '在线', icon: 'fa-display', colorClass: 'text-emerald-400', hexColor: '#00ff66' },
+      '401-terminal': { name: '多功能会议终端', location: '401会议室', status: '使用中', icon: 'fa-video', colorClass: 'text-amber-400', hexColor: '#ff9d00' },
+      '401-camera': { name: '高清红外摄像头', location: '401会议室', status: '在线', icon: 'fa-video', colorClass: 'text-emerald-400', hexColor: '#00ff66' },
+      '913-screen': { name: '智能大屏终端', location: '913会议室', status: '空闲', icon: 'fa-display', colorClass: 'text-cyan-400', hexColor: '#00f0ff' },
+      '913-terminal': { name: '高保真拾音终端', location: '913会议室', status: '空闲', icon: 'fa-microphone', colorClass: 'text-cyan-400', hexColor: '#00f0ff' },
+      '913-camera': { name: '广角会议摄像头', location: '913会议室', status: '在线', icon: 'fa-video', colorClass: 'text-emerald-400', hexColor: '#00ff66' },
+    };
+
+    const stateTransitions = {
+      '在线': '使用中',
+      '使用中': '空闲',
+      '空闲': '离线',
+      '离线': '在线'
+    };
+
+    const statusColors = {
+      '在线': { textClass: 'text-emerald-400', hex: '#00ff66' },
+      '使用中': { textClass: 'text-amber-400', hex: '#ff9d00' },
+      '空闲': { textClass: 'text-cyan-400', hex: '#00f0ff' },
+      '离线': { textClass: 'text-slate-500', hex: '#64748b' }
+    };
+
+    function toggleDeviceState(id) {
+      const device = deviceTwinState[id];
+      if (!device) return;
+
+      const oldStatus = device.status;
+      const newStatus = stateTransitions[oldStatus];
+      
+      device.status = newStatus;
+      device.colorClass = statusColors[newStatus].textClass;
+      device.hexColor = statusColors[newStatus].hex;
+
+      const bulb = document.getElementById(`bulb-${id}`);
+      const rect = document.getElementById(`rect-${id}`);
+      const text = document.getElementById(`text-${id}`);
+
+      if (bulb) {
+        bulb.setAttribute('fill', device.hexColor);
+        if (newStatus === '使用中') {
+          bulb.classList.add('pulse-glow-cyan');
+        } else {
+          bulb.classList.remove('pulse-glow-cyan');
+        }
+      }
+      if (rect) rect.setAttribute('stroke', device.hexColor);
+      if (text) text.setAttribute('fill', device.hexColor);
+
+      renderDeviceList();
+      recalculateStats();
+
+      const logMsg = `设备 [${device.name}] 状态由 {${oldStatus}} 变更为 {${newStatus}}。`;
+      document.getElementById('sys-notification').textContent = logMsg;
+    }
+
+    function recalculateStats() {
+      let totalDevices = Object.keys(deviceTwinState).length;
+      let onlineCount = 0;
+
+      let room310Busy = false;
+      let room401Busy = false;
+      let room913Busy = false;
+
+      for (const [key, dev] of Object.entries(deviceTwinState)) {
+        if (dev.status !== '离线') onlineCount++;
+        if (dev.status === 'using' || dev.status === '使用中') {
+          if (dev.location.includes('310')) room310Busy = true;
+          if (dev.location.includes('401')) room401Busy = true;
+          if (dev.location.includes('913')) room913Busy = true;
+        }
+      }
+
+      const rate = Math.round((onlineCount / totalDevices) * 100);
+      const counterElem = document.getElementById('stat-online-count');
+      const rateElem = document.getElementById('stat-online-rate');
+      if (counterElem) counterElem.textContent = onlineCount + 58; 
+      if (rateElem) rateElem.textContent = `在线率 ${rate}%`;
+
+      let roomsBusyCount = 0;
+      if (room310Busy) roomsBusyCount++;
+      if (room401Busy) roomsBusyCount++;
+      if (room913Busy) roomsBusyCount++;
+
+      let roomsVacantCount = 3 - roomsBusyCount;
+      const usingElem = document.getElementById('stat-room-using');
+      const vacantElem = document.getElementById('stat-room-vacant');
+      const ratioElem = document.getElementById('stat-room-ratio');
+
+      if (usingElem) usingElem.textContent = roomsBusyCount;
+      if (vacantElem) vacantElem.textContent = roomsVacantCount;
+      if (ratioElem) ratioElem.textContent = `${roomsBusyCount}/3`;
+    }
+
+    function renderDeviceList() {
+      const container = document.getElementById('device-status-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const listOrder = ['310-printer', '310-robot', '310-camera', '913-screen'];
+      listOrder.forEach(key => {
+        const dev = deviceTwinState[key];
+        let bulletColor = '';
+        if (dev.status === '在线') bulletColor = 'bg-emerald-500 shadow-[0_0_6px_#00ff66]';
+        else if (dev.status === '使用中') bulletColor = 'bg-amber-500 shadow-[0_0_6px_#ff9d00]';
+        else if (dev.status === '空闲') bulletColor = 'bg-cyan-400 shadow-[0_0_6px_#00f0ff]';
+        else bulletColor = 'bg-slate-500';
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between text-xs bg-slate-950/10 p-2 rounded hover:bg-slate-950/45 border border-transparent hover:border-cyan-500/10 transition-all cursor-pointer';
+        row.onclick = () => toggleDeviceState(key);
+        row.innerHTML = `
+          <div class="flex items-center gap-2">
+            <i class="fa-solid ${dev.icon} ${dev.colorClass} text-[11px]"></i>
+            <span class="text-slate-200 font-medium">${dev.name.replace('六轴协作','').replace('工业级','')}</span>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <span class="text-[10px] text-slate-500 font-medium">${dev.location}</span>
+            <span class="flex items-center gap-1.5 ${dev.colorClass} text-[10px] font-bold">
+              <span class="w-1.5 h-1.5 rounded-full ${bulletColor}"></span> ${dev.status}
+            </span>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // ================= MAIN NAVIGATION ROUTER =================
+    function switchTab(tabId) {
+      const overviewContainer = document.getElementById('overview-container');
+      const achievementsContainer = document.getElementById('achievements-container');
+      const subNav = document.getElementById('achievements-subnav');
+
+      const btnOverview = document.getElementById('tab-overview');
+      const btnAchievements = document.getElementById('tab-achievements');
+
+      btnOverview.className = "tab-btn px-6 py-1 rounded border transition-all text-xs font-bold tracking-widest border-cyan-400/20 text-slate-400 hover:text-cyan-300";
+      btnAchievements.className = "tab-btn px-6 py-1 rounded border transition-all text-xs font-bold tracking-widest border-cyan-400/20 text-slate-400 hover:text-cyan-300";
+
+      destroyAllCharts();
+
+      if (tabId === 'overview') {
+        overviewContainer.classList.remove('hidden');
+        overviewContainer.classList.add('grid');
+        achievementsContainer.classList.add('hidden');
+        subNav.classList.add('hidden');
+
+        btnOverview.className = "tab-btn px-6 py-1 rounded border transition-all text-xs font-bold tracking-widest border-cyan-400/60 text-cyan-300 bg-gradient-to-r from-cyan-950/80 to-blue-950/80 shadow-[0_0_12px_rgba(0,240,255,0.25)]";
+        
+        renderOverviewFooterLeft();
+        drawOverviewCharts();
+        renderDeviceList();
+        recalculateStats();
+        initInteractiveMap();
+
+        document.getElementById('sys-notification').textContent = "空间中枢全景总览已加载。您可以通过左侧概览和中间的3D孪生蓝图实时掌控各区域运行指标。";
+      } else if (tabId === 'achievements') {
+        overviewContainer.classList.add('hidden');
+        overviewContainer.classList.remove('grid');
+        achievementsContainer.classList.remove('hidden');
+        subNav.classList.remove('hidden');
+
+        btnAchievements.className = "tab-btn px-6 py-1 rounded border transition-all text-xs font-bold tracking-widest border-cyan-400/60 text-cyan-300 bg-gradient-to-r from-cyan-950/80 to-blue-950/80 shadow-[0_0_12px_rgba(0,240,255,0.25)]";
+
+        renderAchievementsFooterLeft();
+        switchSubTab('exhibition');
+      }
+    }
+
+    // ================= RENDER DYNAMIC BOTTOM FOOTER LEFT =================
+    function renderOverviewFooterLeft() {
+      const parent = document.getElementById('footer-left-content');
+      if (!parent) return;
+      parent.innerHTML = `
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3 overflow-hidden">
+          <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+            <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+              <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+              近期活动
+            </h3>
+            <div class="flex items-center gap-2">
+              <button onclick="scrollActivities('left')" class="w-6 h-6 rounded bg-cyan-950/60 border border-cyan-500/30 hover:border-cyan-400 text-slate-300 text-[10px] flex items-center justify-center transition-all">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button onclick="scrollActivities('right')" class="w-6 h-6 rounded bg-cyan-950/60 border border-cyan-500/30 hover:border-cyan-400 text-slate-300 text-[10px] flex items-center justify-center transition-all">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="relative w-full overflow-hidden">
+            <div id="activity-carousel" class="flex gap-4 transition-transform duration-500 ease-in-out" style="transform: translateX(0px)">
+              <div class="min-w-[240px] w-[240px] bg-slate-950/40 border border-cyan-500/10 rounded-lg p-3 flex flex-col gap-2 cursor-pointer">
+                <div class="relative h-20 w-full rounded bg-slate-900/60 overflow-hidden flex items-center justify-center border border-cyan-950">
+                  <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 text-[8px] font-cyber font-bold tracking-wider">05-19 周一</span>
+                  <text class="text-slate-500 font-cyber font-bold text-[10px]">ROBOTICS SEMINAR</text>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-200">智能机器人研讨会</h4>
+                  <p class="text-[10px] text-slate-400 mt-1">探索机器人高精控制新算法</p>
+                </div>
+              </div>
+              <div class="min-w-[240px] w-[240px] bg-slate-950/40 border border-cyan-500/10 rounded-lg p-3 flex flex-col gap-2 cursor-pointer">
+                <div class="relative h-20 w-full rounded bg-slate-900/60 overflow-hidden flex items-center justify-center border border-cyan-950">
+                  <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 text-[8px] font-cyber font-bold tracking-wider">05-20 周二</span>
+                  <text class="text-slate-500 font-cyber font-bold text-[10px]">COMPUTER VISION</text>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-200">AI视觉技术分享</h4>
+                  <p class="text-[10px] text-slate-400 mt-1">前沿技术创新与生产应用实践</p>
+                </div>
+              </div>
+              <div class="min-w-[240px] w-[240px] bg-slate-950/40 border border-cyan-500/10 rounded-lg p-3 flex flex-col gap-2 cursor-pointer">
+                <div class="relative h-20 w-full rounded bg-slate-900/60 overflow-hidden flex items-center justify-center border border-cyan-950">
+                  <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 text-[8px] font-cyber font-bold tracking-wider">05-21 周三</span>
+                  <text class="text-slate-500 font-cyber font-bold text-[10px]">NEW MATERIALS</text>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-200">新材料实验交流</h4>
+                  <p class="text-[10px] text-slate-400 mt-1">多空间高分子硬度实测分析</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAchievementsFooterLeft() {
+      const parent = document.getElementById('footer-left-content');
+      if (!parent) return;
+      parent.innerHTML = `
+        <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col justify-center h-[135px]">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-100">智芯学术共享生态</h4>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                平台通过区块链与数字孪生底层连通，实验室所有的科研成果（含论文录用通知、软著版权、国赛获奖证书）均通过“一节点一证明”的形式确权存储于数智成果专区。
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= DYNAMIC CAROUSEL CONTROLLER =================
+    let carouselOffset = 0;
+    const cardWidth = 256; 
+
+    function scrollActivities(dir) {
+      const carousel = document.getElementById('activity-carousel');
+      if (!carousel) return;
+      if (dir === 'right') {
+        carouselOffset = Math.max(carouselOffset - cardWidth, -cardWidth);
+      } else {
+        carouselOffset = Math.min(carouselOffset + cardWidth, 0);
+      }
+      carousel.style.transform = `translateX(${carouselOffset}px)`;
+    }
+
+    // ================= SWEEPER CHART BUILDER (OVERVIEW) =================
+    function drawOverviewCharts() {
+      const canvas1 = document.getElementById('overviewAchievementsChart');
+      if (!canvas1) return;
+      const overBarCtx = canvas1.getContext('2d');
+      const cyanGradient = overBarCtx.createLinearGradient(0, 0, 0, 120);
+      cyanGradient.addColorStop(0, 'rgba(0, 240, 255, 0.85)');
+      cyanGradient.addColorStop(1, 'rgba(0, 240, 255, 0.05)');
+
+      chartInstances['overBar'] = new Chart(overBarCtx, {
+        type: 'bar',
+        data: {
+          labels: ['12月', '1月', '2月', '3月', '4月', '5月'],
+          datasets: [{
+            data: [32, 45, 51, 68, 74, 86],
+            backgroundColor: cyanGradient,
+            borderColor: '#00f0ff',
+            borderWidth: 1.5,
+            borderRadius: 4,
+            barPercentage: 0.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: 'rgba(148, 163, 184, 0.75)', font: { size: 9, weight: 'bold' } } },
+            y: { grid: { color: 'rgba(14, 165, 233, 0.08)' }, ticks: { color: 'rgba(148, 163, 184, 0.75)', font: { size: 9, weight: 'bold' } } }
+          }
+        },
+        plugins: [{
+          id: 'overviewValOnTop',
+          afterDatasetsDraw: function(chart) {
+            const ctx = chart.ctx;
+            chart.data.datasets.forEach(function(dataset, i) {
+              const meta = chart.getDatasetMeta(i);
+              meta.data.forEach(function(bar, index) {
+                const data = dataset.data[index];
+                ctx.fillStyle = '#00f0ff';
+                ctx.font = 'bold 9px Orbitron';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(data, bar.x - 6, bar.y - 4);
+              });
+            });
+          }
+        }]
+      });
+
+      const canvas2 = document.getElementById('overviewSpaceUsageChart');
+      if (!canvas2) return;
+      const overDonutCtx = canvas2.getContext('2d');
+      chartInstances['overDonut'] = new Chart(overDonutCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['310实验室', '401会议室', '913会议室'],
+          datasets: [{
+            data: [53, 30, 17],
+            backgroundColor: ['#00f0ff', '#10b981', '#a855f7'],
+            borderWidth: 0,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // ================= SUB TABS ROUTER (ACHIEVEMENTS) =================
+    function switchSubTab(subTabId) {
+      const btns = document.querySelectorAll('.subtab-btn');
+      btns.forEach(btn => btn.className = "subtab-btn px-4 py-1 text-xs font-semibold rounded transition-all border border-transparent text-slate-400 hover:text-cyan-300");
+      
+      const activeBtn = document.getElementById(`subtab-${subTabId}`);
+      if (activeBtn) {
+        activeBtn.className = "subtab-btn px-4 py-1 text-xs font-semibold rounded transition-all border border-cyan-400/40 text-cyan-300 bg-cyan-950/40 shadow-[0_0_8px_rgba(0,240,255,0.15)]";
+      }
+
+      const views = document.querySelectorAll('.sub-view-section');
+      views.forEach(v => v.classList.add('hidden'));
+
+      // clear charts to prevent canvas memory leaks
+      destroyAllCharts();
+
+      const targetView = document.getElementById(`view-${subTabId}`);
+      if (targetView) targetView.classList.remove('hidden');
+
+      if (subTabId === 'exhibition') {
+        drawExhibitionCharts();
+      } else if (subTabId === 'papers') {
+        drawPapersCharts();
+        renderAllTables();
+      } else if (subTabId === 'patents') {
+        drawPatentsCharts();
+        renderAllTables();
+      } else if (subTabId === 'competitions') {
+        drawCompetitionsCharts();
+        renderAllTables();
+      } else if (subTabId === 'projects') {
+        drawProjectsCharts();
+        renderAllTables();
+        selectProject(activeProject.id); // Initialize first active project metrics
+      }
+    }
+
+    function destroyAllCharts() {
+      for (const [key, chart] of Object.entries(chartInstances)) {
+        if (chart) chart.destroy();
+      }
+      chartInstances = {};
+    }
+
+    // ================= REDRAW CHART ROUTINES =================
+    function drawExhibitionCharts() {
+      const canvas1 = document.getElementById('exhListDonutChart');
+      if (canvas1) {
+        const dCtx = canvas1.getContext('2d');
+        chartInstances['exhDonut'] = new Chart(dCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['论文成果', '专利软著', '竞赛获奖', '项目成果'],
+            datasets: [{
+              data: [468, 362, 246, 280],
+              backgroundColor: ['#00f0ff', '#00ff66', '#ff9d00', '#a855f7'],
+              borderWidth: 0,
+              hoverOffset: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '74%',
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      const canvas2 = document.getElementById('exhListLineChart');
+      if (canvas2) {
+        const lCtx = canvas2.getContext('2d');
+        chartInstances['exhLine'] = new Chart(lCtx, {
+          type: 'line',
+          data: {
+            labels: ['12月', '1月', '2月', '3月', '4月', '5月'],
+            datasets: [
+              { label: '论文成果', data: [310, 340, 380, 410, 440, 468], borderColor: '#00f0ff', borderWidth: 2, tension: 0.35, pointRadius: 1 },
+              { label: '专利软著', data: [220, 240, 280, 310, 330, 362], borderColor: '#00ff66', borderWidth: 2, tension: 0.35, pointRadius: 1 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: 'rgba(148, 163, 184, 0.7)', font: { size: 9 } } },
+              y: { grid: { color: 'rgba(14, 165, 233, 0.05)' }, ticks: { color: 'rgba(148, 163, 184, 0.7)', font: { size: 9 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function drawPapersCharts() {
+      const canvas = document.getElementById('paperGradeChart');
+      if (!canvas) return;
+      const gCtx = canvas.getContext('2d');
+      chartInstances['paperGrade'] = new Chart(gCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['SCI论文', 'EI论文', '中文核心', '会议论文'],
+          datasets: [{
+            data: [6, 5, 3, 2],
+            backgroundColor: ['#00f0ff', '#3b82f6', '#ff9d00', '#a855f7'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function drawPatentsCharts() {
+      const canvas = document.getElementById('ipTypeChart');
+      if (!canvas) return;
+      const tCtx = canvas.getContext('2d');
+      chartInstances['ipType'] = new Chart(tCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['软件著作权', '发明专利', '实用新型'],
+          datasets: [{
+            data: [11, 3, 2],
+            backgroundColor: ['#a855f7', '#00f0ff', '#10b981'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function drawCompetitionsCharts() {
+      const canvas = document.getElementById('compGradeChart');
+      if (!canvas) return;
+      const gCtx = canvas.getContext('2d');
+      chartInstances['compGrade'] = new Chart(gCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['国家级', '省级', '校级'],
+          datasets: [{
+            data: [18, 31, 40],
+            backgroundColor: ['#ff9d00', '#3b82f6', '#64748b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // ================= NEW PROJECTS TAB CHARTS =================
+    function drawProjectsCharts() {
+      const canvas1 = document.getElementById('projTypeChart');
+      if (canvas1) {
+        const tCtx = canvas1.getContext('2d');
+        chartInstances['projType'] = new Chart(tCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['自研项目', '省部级课题', '国家级课题', '企业横向'],
+            datasets: [{
+              data: [10, 34, 12, 48],
+              backgroundColor: ['#64748b', '#a855f7', '#ff9d00', '#00f0ff'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '72%',
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      const canvas2 = document.getElementById('projStatusChart');
+      if (canvas2) {
+        const sCtx = canvas2.getContext('2d');
+        chartInstances['projStatus'] = new Chart(sCtx, {
+          type: 'bar',
+          data: {
+            labels: ['前期准备', '系统研发', '多维联调', '成果交付'],
+            datasets: [{
+              data: [4, 15, 8, 26],
+              backgroundColor: ['#64748b', '#3b82f6', '#00f0ff', '#00ff66'],
+              borderRadius: 3,
+              barPercentage: 0.65
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { color: 'rgba(14,165,233,0.05)' }, ticks: { color: 'rgba(148, 163, 184, 0.75)', font: { size: 8 } } },
+              y: { grid: { display: false }, ticks: { color: 'rgba(148, 163, 184, 0.75)', font: { size: 8 } } }
+            }
+          }
+        });
+      }
+    }
+
+    // ================= MAP INTERACTION =================
+    const roomPhysicalSpecs = {
+      '310': { name: '310 智能实验室', devices: ['310-screen', '310-robot', '310-camera', '310-printer'] },
+      '401': { name: '401 多功能会议室', devices: ['401-screen', '401-terminal', '401-camera'] },
+      '913': { name: '913 协同会议室', devices: ['913-screen', '913-terminal', '913-camera'] }
+    };
+
+    function initInteractiveMap() {
+      const popup = document.getElementById('room-detail-popup');
+      const popupTitle = document.getElementById('popup-title');
+      const popupContent = document.getElementById('popup-content');
+
+      ['310', '401', '913'].forEach(roomId => {
+        const el = document.getElementById(`map-room-${roomId}`);
+        if (!el) return;
+
+        el.addEventListener('mouseenter', () => {
+          const spec = roomPhysicalSpecs[roomId];
+          popupTitle.innerHTML = `
+            <span>${spec.name}</span>
+            <span class="text-[8px] bg-cyan-500/15 text-cyan-400 px-1 rounded font-cyber">ROOM ${roomId}</span>
+          `;
+          
+          popupContent.innerHTML = spec.devices.map(devId => {
+            const dev = deviceTwinState[devId];
+            let dot = '';
+            if (dev.status === '在线') dot = 'bg-emerald-500';
+            else if (dev.status === '使用中') dot = 'bg-amber-500';
+            else if (dev.status === '空闲') dot = 'bg-cyan-400';
+            else dot = 'bg-slate-500';
+
+            return `
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400 font-medium">${dev.name.replace('工业级','')}</span>
+                <span class="flex items-center gap-1.5 ${dev.colorClass} font-bold text-[9px]">
+                  <span class="w-1.5 h-1.5 rounded-full ${dot}"></span> ${dev.status}
+                </span>
+              </div>
+            `;
+          }).join('');
+
+          popup.style.opacity = '1';
+          popup.style.pointerEvents = 'auto';
+        });
+
+        el.addEventListener('mouseleave', () => {
+          popup.style.opacity = '0';
+          popup.style.pointerEvents = 'none';
+        });
+      });
+    }
+
+    let zoomLevel = 1;
+    function mapZoom(dir) {
+      const svg = document.querySelector('#blueprint-container svg');
+      if (!svg) return;
+      if (dir === 'in') {
+        zoomLevel = Math.min(zoomLevel + 0.15, 1.6);
+      } else {
+        zoomLevel = Math.max(zoomLevel - 0.15, 0.7);
+      }
+      svg.style.transform = `scale(${zoomLevel})`;
+      svg.style.transition = 'transform 0.25s cubic-bezier(0.4, 0, 0.2, 1)';
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          alertModal(`全屏模式开启失败: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // ================= TABLE RENDERING =================
+    function renderAllTables() {
+      // Papers
+      const papersBody = document.getElementById('papers-table-body');
+      if (papersBody) {
+        papersBody.innerHTML = papersDatabase.map(p => `
+          <tr class="hover:bg-cyan-500/10 transition-all cursor-pointer ${p.id === activePaper.id ? 'bg-cyan-500/15' : ''}" onclick="selectPaper('${p.id}')">
+            <td class="py-2 pr-2 font-bold text-slate-200 max-w-[180px] truncate" title="${p.title}">${p.title}</td>
+            <td class="py-2 text-cyan-400 font-medium">${p.type}</td>
+            <td class="py-2 text-right text-slate-400 font-cyber">${p.date}</td>
+          </tr>
+        `).join('');
+      }
+
+      // IP
+      const ipBody = document.getElementById('ip-table-body');
+      if (ipBody) {
+        ipBody.innerHTML = ipDatabase.map(ip => `
+          <tr class="hover:bg-cyan-500/10 transition-all cursor-pointer ${ip.id === activeIP.id ? 'bg-cyan-500/15' : ''}" onclick="selectIP('${ip.id}')">
+            <td class="py-2 pr-2 font-bold text-slate-200 max-w-[180px] truncate" title="${ip.name}">${ip.name}</td>
+            <td class="py-2 text-cyan-400">${ip.type}</td>
+            <td class="py-2 text-right text-slate-400 font-cyber">${ip.date}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Comps
+      const compBody = document.getElementById('comp-table-body');
+      if (compBody) {
+        compBody.innerHTML = compDatabase.map(c => `
+          <tr class="hover:bg-cyan-500/10 transition-all">
+            <td class="py-2 pr-2 font-bold text-slate-200 truncate max-w-[180px]">${c.name}</td>
+            <td class="py-2 text-amber-400">${c.prize}</td>
+            <td class="py-2 text-right text-slate-400 font-cyber">${c.date}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Projects
+      const projectsBody = document.getElementById('projects-table-body');
+      if (projectsBody) {
+        projectsBody.innerHTML = projectsDatabase.map(p => {
+          let statusBadgeColor = 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20';
+          if (p.status === '已结题') {
+            statusBadgeColor = 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
+          }
+          return `
+            <tr class="hover:bg-cyan-500/10 transition-all cursor-pointer ${p.id === activeProject.id ? 'bg-cyan-500/15' : ''}" onclick="selectProject('${p.id}')">
+              <td class="py-2 pr-1 font-bold text-slate-200 max-w-[190px] truncate" title="${p.name}">${p.name}</td>
+              <td class="py-2 text-slate-400">${p.leader.replace(' 教授','').replace(' 副教授','').replace(' 博士','').replace(' 工程师','')}</td>
+              <td class="py-2 text-right">
+                <span class="block font-cyber font-semibold text-amber-400 text-[9px]">${p.budget}</span>
+                <span class="inline-block px-1 rounded text-[7px] border ${statusBadgeColor}">${p.status}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function filterPapersList() {
+      const q = document.getElementById('paper-search-input').value.toLowerCase();
+      const body = document.getElementById('papers-table-body');
+      body.innerHTML = papersDatabase.filter(p => p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q)).map(p => `
+        <tr class="hover:bg-cyan-500/10 transition-all cursor-pointer ${p.id === activePaper.id ? 'bg-cyan-500/15' : ''}" onclick="selectPaper('${p.id}')">
+          <td class="py-2 pr-2 font-bold text-slate-200 max-w-[180px] truncate">${p.title}</td>
+          <td class="py-2 text-cyan-400 font-medium">${p.type}</td>
+          <td class="py-2 text-right text-slate-400 font-cyber">${p.date}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterIPList() {
+      const q = document.getElementById('ip-search-input').value.toLowerCase();
+      const body = document.getElementById('ip-table-body');
+      body.innerHTML = ipDatabase.filter(ip => ip.name.toLowerCase().includes(q) || ip.code.toLowerCase().includes(q)).map(ip => `
+        <tr class="hover:bg-cyan-500/10 transition-all cursor-pointer ${ip.id === activeIP.id ? 'bg-cyan-500/15' : ''}" onclick="selectIP('${ip.id}')">
+          <td class="py-2 pr-2 font-bold text-slate-200 max-w-[180px] truncate">${ip.name}</td>
+          <td class="py-2 text-cyan-400">${ip.type}</td>
+          <td class="py-2 text-right text-slate-400 font-cyber">${ip.date}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterCompList() {
+      const q = document.getElementById('comp-search-input').value.toLowerCase();
+      const body = document.getElementById('comp-table-body');
+      body.innerHTML = compDatabase.filter(c => c.name.toLowerCase().includes(q)).map(c => `
+        <tr class="hover:bg-cyan-500/10 transition-all">
+          <td class="py-2 pr-2 font-bold text-slate-200 truncate max-w-[180px]">${c.name}</td>
+          <td class="py-2 text-amber-400">${c.prize}</td>
+          <td class="py-2 text-right text-slate-400 font-cyber">${c.date}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterProjList() {
+      const q = document.getElementById('proj-search-input').value.toLowerCase();
+      const body = document.getElementById('projects-table-body');
+      if (!body) return;
+      body.innerHTML = projectsDatabase.filter(p => p.name.toLowerCase().includes(q) || p.leader.toLowerCase().includes(q) || p.tech.join(' ').toLowerCase().includes(q)).map(p => {
+        let statusBadgeColor = 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20';
+        if (p.status === '已结题') statusBadgeColor = 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
+        return `
+          <tr class="hover:bg-cyan-500/10 transition-all cursor-pointer ${p.id === activeProject.id ? 'bg-cyan-500/15' : ''}" onclick="selectProject('${p.id}')">
+            <td class="py-2 pr-1 font-bold text-slate-200 max-w-[190px] truncate" title="${p.name}">${p.name}</td>
+            <td class="py-2 text-slate-400">${p.leader.replace(' 教授','').replace(' 副教授','').replace(' 博士','').replace(' 工程师','')}</td>
+            <td class="py-2 text-right">
+              <span class="block font-cyber font-semibold text-amber-400 text-[9px]">${p.budget}</span>
+              <span class="inline-block px-1 rounded text-[7px] border ${statusBadgeColor}">${p.status}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function selectPaper(id) {
+      const p = papersDatabase.find(item => item.id === id);
+      if (!p) return;
+      activePaper = p;
+      syncDatabaseGlobals();
+      document.getElementById('active-paper-title').textContent = p.title;
+      document.getElementById('active-paper-authors').textContent = p.authors;
+      document.getElementById('active-paper-author-detail').textContent = p.author;
+      renderAllTables();
+    }
+
+    function selectIP(id) {
+      const ip = ipDatabase.find(item => item.id === id);
+      if (!ip) return;
+      activeIP = ip;
+      syncDatabaseGlobals();
+      document.getElementById('active-cert-name').textContent = ip.name;
+      document.getElementById('active-cert-number').textContent = ip.code;
+      renderAllTables();
+    }
+
+    // Select Active Project
+    function selectProject(id) {
+      const p = projectsDatabase.find(item => item.id === id);
+      if (!p) return;
+      activeProject = p;
+      syncDatabaseGlobals();
+
+      document.getElementById('active-proj-name').textContent = p.name;
+      document.getElementById('active-proj-leader').textContent = p.leader;
+      document.getElementById('active-proj-type').textContent = p.type;
+      document.getElementById('active-proj-budget').textContent = p.budget;
+      document.getElementById('active-proj-date').textContent = p.date;
+      document.getElementById('active-proj-abstract').textContent = p.abstract;
+      
+      // Update technology tags
+      const techBox = document.getElementById('active-proj-tech');
+      if (techBox) {
+        techBox.innerHTML = p.tech.map(t => `
+          <span class="px-2 py-0.5 rounded text-[8px] font-cyber font-bold bg-cyan-500/10 border border-cyan-400/25 text-cyan-300">${t}</span>
+        `).join('');
+      }
+
+      // Update progress bar
+      document.getElementById('active-proj-progress-text').textContent = `${p.progress}%`;
+      document.getElementById('active-proj-progress-bar').style.width = `${p.progress}%`;
+
+      // Update milestone highlights
+      updateMilestones(p.progress);
+
+      renderAllTables();
+    }
+
+    function updateMilestones(progress) {
+      const steps = [
+        { id: 'mile-step-1', threshold: 25 },
+        { id: 'mile-step-2', threshold: 50 },
+        { id: 'mile-step-3', threshold: 75 },
+        { id: 'mile-step-4', threshold: 100 }
+      ];
+
+      steps.forEach(step => {
+        const el = document.getElementById(step.id);
+        if (!el) return;
+        const iconCircle = el.querySelector('div');
+        if (progress >= step.threshold) {
+          el.classList.remove('opacity-40');
+          el.classList.add('opacity-100');
+          if (iconCircle) {
+            iconCircle.className = "w-5 h-5 rounded-full flex items-center justify-center bg-cyan-500 border border-cyan-400 text-[8px] text-slate-950 mb-1 font-bold shadow-[0_0_8px_#00f0ff]";
+          }
+        } else {
+          el.classList.add('opacity-40');
+          el.classList.remove('opacity-100');
+          if (iconCircle) {
+            iconCircle.className = "w-5 h-5 rounded-full flex items-center justify-center bg-slate-900 border border-slate-700 text-[8px] text-slate-400 mb-1 font-bold";
+          }
+        }
+      });
+    }
+
+    function selectCertificate(typeId) {
+      const seedMap = { '310-printer': 0, '310-robot': 1 };
+      const idx = seedMap[typeId] !== undefined ? seedMap[typeId] : 0;
+      selectIP(ipDatabase[idx].id);
+    }
+
+    // ================= INITIAL ON-LOAD RUNTIME =================
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadBackendData();
+      initTime();
+      switchTab('overview'); // Load into overview on boot
+      simulateNetworkFluctuation();
+    });
+
+    // ================= DYNAMIC TIME =================
+    function initTime() {
+      const liveTime = document.getElementById('live-time');
+      const liveDate = document.getElementById('live-date');
+      const weeks = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+      function update() {
+        const now = new Date();
+        const hrs = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const secs = String(now.getSeconds()).padStart(2, '0');
+        liveTime.textContent = `${hrs}:${mins}:${secs}`;
+
+        const yr = now.getFullYear();
+        const mo = String(now.getMonth() + 1).padStart(2, '0');
+        const dy = String(now.getDate()).padStart(2, '0');
+        const wk = weeks[now.getDay()];
+        liveDate.textContent = `${yr}-${mo}-${dy} ${wk}`;
+      }
+      setInterval(update, 1000);
+      update();
+    }
+
+    function simulateNetworkFluctuation() {
+      setInterval(() => {
+        const pingText = document.getElementById('ping-text');
+        if (pingText) {
+          const ms = Math.floor(Math.random() * 5) + 10;
+          pingText.textContent = `${ms}ms (网络良好)`;
+        }
+      }, 4000);
+    }
+
+    function alertModal(msg) {
+      const modal = document.getElementById('alert-modal');
+      const msgElem = document.getElementById('alert-message');
+      msgElem.textContent = msg;
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('alert-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    // ================= AI CHAT SERVICE =================
+    function askPresetQuestion(text) {
+      document.getElementById('user-input').value = text;
+      sendMessage();
+    }
+
+    function makeSystemPromptWithLiveState() {
+      return `You are "小智" (Xiao Zhi), the AI Assistant for ZHI XIN LAB (智芯实验室) Academic, Projects & Achievements Center.
+      Here is the absolute LIVE state of the laboratory achievements and core active projects:
+      - Total achievements: 1,356
+      - 310 Lab devices:
+        * 3D Printer (310-printer): ${deviceTwinState['310-printer'].status}
+        * Robot (310-robot): ${deviceTwinState['310-robot'].status}
+        * Camera (310-camera): ${deviceTwinState['310-camera'].status}
+      - 913 Meeting room:
+        * Screen (913-screen): ${deviceTwinState['913-screen'].status}
+        * Terminal (913-terminal): ${deviceTwinState['913-terminal'].status}
+      - Projects Database (当前核心科研项目数据):
+        1. "面向多模态协同管理的智能实验室系统研发" (负责人: 秦振凯 教授, 国家级课题, 经费: 240.0万, 进度: 75%)
+        2. "基于边缘计算的工业级3D打印协同制造系统" (负责人: 李浩 副教授, 横向课题, 经费: 85.0万, 进度: 60%)
+        3. "多协作机器人安全感知与避障决策控制平台" (负责人: 王欣宇 博士, 省部级项目, 经费: 50.0万, 进度: 40%)
+        4. "高灵敏多源环境监测安全物联网平台" (负责人: 赵明超 工程师, 自研课题, 经费: 15.0万, 已结题)
+        5. "学术大数据跨域挖掘与知识图谱生成平台" (负责人: 陈建华 教授, 省部级项目, 经费: 45.0万, 已结题)
+      Ensure your answer is 100% accurate to this live status. Respond in Chinese, professional, and ultra-concise (within 2-3 sentences).`;
+    }
+
+    let chatMemory = [];
+
+    async function sendMessage() {
+      const input = document.getElementById('user-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendMessage('user', text);
+      input.value = '';
+
+      const loadingId = appendMessage('bot', `<div class="flex gap-1 items-center py-1"><span class="animate-bounce">●</span><span class="animate-bounce" style="animation-delay: 0.15s">●</span><span class="animate-bounce" style="animation-delay: 0.3s">●</span></div>`);
+      chatMemory.push({ role: "user", parts: [{ text: text }] });
+
+      let reply = '';
+      if (apiKey && apiKey.trim() !== "") {
+        try {
+          reply = await callGeminiWithLiveContext();
+        } catch (err) {
+          reply = getLocalTwinResponse(text);
+        }
+      } else {
+        await new Promise(res => setTimeout(res, 600));
+        reply = getLocalTwinResponse(text);
+      }
+
+      removeMessage(loadingId);
+      appendMessage('bot', reply);
+      chatMemory.push({ role: "model", parts: [{ text: reply }] });
+    }
+
+    async function callGeminiWithLiveContext() {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: chatMemory,
+        systemInstruction: { parts: [{ text: makeSystemPromptWithLiveState() }] }
+      };
+
+      let backoff = 1000;
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            return data.candidates?.[0]?.content?.parts?.[0]?.text || "未获取到合法返回。";
+          }
+        } catch (e) {
+          // pass to next backoff
+        }
+        await new Promise(r => setTimeout(r, backoff));
+        backoff *= 2;
+      }
+      throw new Error("API call failed after retries.");
+    }
+
+    function getLocalTwinResponse(query) {
+      const lower = query.toLowerCase();
+      
+      // Project achievements-specific queries
+      if (lower.includes('项目') || lower.includes('协同管理') || lower.includes('多模态')) {
+        if (lower.includes('经费') || lower.includes('负责人') || lower.includes('秦振凯')) {
+          const proj = projectsDatabase[0];
+          return `“${proj.name}”项目由**${proj.leader}**负责，属于国家级课题。该项目的总立项研发经费为**${proj.budget}**，当前总体开发进度为**${proj.progress}%**。`;
+        }
+        if (lower.includes('李浩') || lower.includes('3d') || lower.includes('协同制造')) {
+          const proj = projectsDatabase[1];
+          return `“${proj.name}”由负责人**${proj.leader}**主导研发，属于横向合作课题。该项目立项经费为**${proj.budget}**，当前进度处于**${proj.progress}%**。`;
+        }
+        return `实验室目前正在开展多项关键科研攻坚。包括秦振凯教授主持的“多模态协同管理”国家级项目（240.0万），李浩副教授主导的“边缘协同3D打印”横向项目（85.0万），以及王欣宇博士负责的“机器人自主避障”省部级项目（50.0万）。`;
+      }
+
+      if (lower.includes('3d') || lower.includes('打印')) {
+        const printer = deviceTwinState['310-printer'];
+        if (printer.status === '使用中') {
+          return `目前3D打印机正处于**使用中**状态（位于310实验室），正在执行高分子材料工件的制造。该硬度实测技术属于李浩副教授负责的协同制造横向课题（85万预算，当前进度60%）。`;
+        } else {
+          return `当前3D打印机处于**${printer.status}**状态，暂无打印任务，您可以立即申请使用。`;
+        }
+      }
+      if (lower.includes('913')) {
+        const screen = deviceTwinState['913-screen'];
+        if (screen.status === '空闲') {
+          return `913会议室目前处于**空闲**状态，内部的智能大屏和高保真拾音终端都已就绪，您可以随时通过中枢进行会议申请。`;
+        } else {
+          return `913会议室当前处于**使用中**或非空闲状态，建议您考虑预约当前空闲的会议室或稍后再试。`;
+        }
+      }
+      if (lower.includes('成果') || lower.includes('最新')) {
+        return `本周智芯实验室成果瞩目：学术论文累计发表达**468**篇（最新《多模态环境协同管理》已录入 IEEE TII），拥有 362 项国家专利和软著登记。`;
+      }
+      return `您好！我是小智，我已经与智芯孪生系统无缝连接。您可以问我关于“3D打印机状态”、“913会议室是否空闲”或“最新的学术论文进展”。`;
+    }
+
+    let messageIdx = 0;
+    function appendMessage(sender, content) {
+      const hist = document.getElementById('chat-history');
+      if (!hist) return;
+      const id = 'chat-msg-' + (++messageIdx);
+
+      const wrapper = document.createElement('div');
+      wrapper.id = id;
+      wrapper.className = `flex gap-2 items-start ${sender === 'user' ? 'justify-end' : ''}`;
+
+      let iconHtml = '';
+      if (sender === 'bot') {
+        iconHtml = `
+          <div class="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-[10px] text-cyan-300 flex-shrink-0">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+        `;
+      } else {
+        iconHtml = `
+          <div class="w-6 h-6 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-[10px] text-blue-300 flex-shrink-0 order-2">
+            <i class="fa-solid fa-user font-cyber"></i>
+          </div>
+        `;
+      }
+
+      const bubble = `
+        <div class="p-2.5 rounded-lg text-[11px] leading-relaxed max-w-[85%] ${sender === 'bot' ? 'bg-cyan-950/45 border border-cyan-500/10 text-slate-200' : 'bg-cyan-500/20 border border-cyan-400/30 text-cyan-100'}">
+          ${content}
+        </div>
+      `;
+
+      wrapper.innerHTML = sender === 'bot' ? iconHtml + bubble : bubble + iconHtml;
+      hist.appendChild(wrapper);
+      hist.scrollTop = hist.scrollHeight;
+      return id;
+    }
+
+    function removeMessage(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+  </script>
+</body>
+</html>

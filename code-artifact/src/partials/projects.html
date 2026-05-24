@@ -1,0 +1,146 @@
+  <main id="projects-container" data-page-root="projects" class="hidden flex-1 w-full p-4 xl:p-6 grid grid-cols-1 lg:grid-cols-[300px_1fr_340px] gap-6 items-stretch overflow-y-auto">
+    <!-- Left Sidebar: Project Selector -->
+    <section class="flex flex-col gap-5">
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3 h-full">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            选择课题项目
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">PROJECTS</span>
+        </div>
+        <div class="relative">
+          <input id="proj-dyn-search" type="text" placeholder="快速过滤课题..." oninput="filterDynProjList()" class="w-full bg-slate-950 border border-cyan-500/20 hover:border-cyan-400 outline-none rounded px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 transition-all" />
+        </div>
+        <div class="flex-1 overflow-y-auto flex flex-col gap-2 pr-1" id="projects-dyn-list">
+          <!-- Dynamically filled with project items -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Center: Kanban Board & Activity stream -->
+    <section class="flex flex-col gap-5">
+      <!-- Project Header -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex justify-between items-center">
+        <div>
+          <h2 id="proj-dyn-active-name" class="text-sm font-bold text-slate-100">面向多模态协同管理的智能实验室系统研发</h2>
+          <p class="text-[10px] text-slate-400 mt-1">
+            负责人: <span id="proj-dyn-active-leader" class="text-cyan-400">秦振凯 教授</span> | 
+            周期: <span id="proj-dyn-active-date" class="text-slate-300">2024 - 2026</span>
+          </p>
+        </div>
+        <div class="flex flex-col items-end gap-1">
+          <span id="proj-dyn-active-status" class="px-2 py-0.5 rounded text-[10px] font-bold border text-cyan-400 bg-cyan-500/10 border-cyan-500/25">进行中</span>
+          <span id="proj-dyn-active-progress" class="text-xs font-cyber text-slate-300">进度: 75%</span>
+        </div>
+      </div>
+
+      <!-- Kanban Board -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 flex-1 items-stretch">
+        <!-- Col 1: Todo -->
+        <div class="bg-slate-950/40 border border-cyan-500/10 rounded-lg p-3 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between border-b border-cyan-950/60 pb-1.5 mb-1">
+            <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> 待处理
+            </span>
+            <span id="kanban-todo-count" class="text-[10px] bg-slate-900 px-1.5 py-0.5 rounded text-slate-400 font-cyber">2</span>
+          </div>
+          <div id="kanban-todo-list" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-0.5">
+            <!-- Cards -->
+          </div>
+        </div>
+
+        <!-- Col 2: In Progress -->
+        <div class="bg-slate-950/40 border border-cyan-500/10 rounded-lg p-3 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between border-b border-cyan-950/60 pb-1.5 mb-1">
+            <span class="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span> 进行中
+            </span>
+            <span id="kanban-progress-count" class="text-[10px] bg-cyan-950/30 px-1.5 py-0.5 rounded text-cyan-400 font-cyber">1</span>
+          </div>
+          <div id="kanban-progress-list" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-0.5">
+            <!-- Cards -->
+          </div>
+        </div>
+
+        <!-- Col 3: Under Test -->
+        <div class="bg-slate-950/40 border border-cyan-500/10 rounded-lg p-3 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between border-b border-cyan-950/60 pb-1.5 mb-1">
+            <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 测试中
+            </span>
+            <span id="kanban-test-count" class="text-[10px] bg-amber-950/30 px-1.5 py-0.5 rounded text-amber-400 font-cyber">1</span>
+          </div>
+          <div id="kanban-test-list" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-0.5">
+            <!-- Cards -->
+          </div>
+        </div>
+
+        <!-- Col 4: Completed -->
+        <div class="bg-slate-950/40 border border-cyan-500/10 rounded-lg p-3 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between border-b border-cyan-950/60 pb-1.5 mb-1">
+            <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 已完成
+            </span>
+            <span id="kanban-done-count" class="text-[10px] bg-emerald-950/30 px-1.5 py-0.5 rounded text-emerald-400 font-cyber">3</span>
+          </div>
+          <div id="kanban-done-list" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-0.5">
+            <!-- Cards -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity stream -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3 max-h-[220px]">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            项目研发流式日志
+          </h3>
+          <button onclick="addMockLog()" class="text-[10px] text-cyan-500 hover:text-cyan-300 font-semibold">
+            <i class="fa-solid fa-plus mr-1"></i>模拟开发提交
+          </button>
+        </div>
+        <div id="project-dyn-logs" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-1 text-[11px] leading-relaxed">
+          <!-- Dynamically loaded log streams -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Resource Analysis & Members -->
+    <section class="flex flex-col gap-5">
+      <!-- Resource Pie Chart -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            经费及资源占用
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">BUDGET & EXPENSES</span>
+        </div>
+        <div class="h-44 w-full relative flex justify-center items-center">
+          <canvas id="projDynBudgetChart"></canvas>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-400 mt-2">
+          <div class="flex justify-between border-b border-cyan-950/40 pb-1"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>硬件设备</span><span class="font-cyber font-bold text-slate-200">45%</span></div>
+          <div class="flex justify-between border-b border-cyan-950/40 pb-1"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>算法开发</span><span class="font-cyber font-bold text-slate-200">30%</span></div>
+          <div class="flex justify-between border-b border-cyan-950/40 pb-1"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span>材料耗材</span><span class="font-cyber font-bold text-slate-200">15%</span></div>
+          <div class="flex justify-between border-b border-cyan-950/40 pb-1"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>学术出版</span><span class="font-cyber font-bold text-slate-200">10%</span></div>
+        </div>
+      </div>
+
+      <!-- Team Members -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3 flex-1">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            项目组成员状态
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">TEAM STATUS</span>
+        </div>
+        <div id="proj-dyn-team-list" class="flex-1 overflow-y-auto flex flex-col gap-2.5 pr-1">
+          <!-- Dynamically populated team roster -->
+        </div>
+      </div>
+    </section>
+  </main>

@@ -1,0 +1,8 @@
+# 根目录 Lab/.gitignore 已覆盖；此处保留子目录单独克隆时的规则
+node_modules/
+dist/
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example

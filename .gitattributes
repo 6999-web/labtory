@@ -1,0 +1,32 @@
+# 默认：文本统一 LF，Windows 检出时可按需改为 CRLF
+* text=auto eol=lf
+
+# 源码
+*.py text diff=python
+*.js text diff=javascript
+*.mjs text diff=javascript
+*.ts text diff=typescript
+*.tsx text diff=typescript
+*.json text
+*.md text diff=markdown
+*.html text diff=html
+*.css text diff=css
+*.yml text
+*.yaml text
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# 二进制
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.db binary
+
+# 大文件/生成物在 PR 差异中折叠（若误提交）
+package-lock.json linguist-generated=false
+code-artifact/dist/** linguist-generated=true

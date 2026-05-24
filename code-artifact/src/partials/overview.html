@@ -1,0 +1,423 @@
+  <main id="overview-container" data-page-root="overview" class="flex-1 w-full p-4 xl:p-6 grid grid-cols-1 lg:grid-cols-[360px_1fr_360px] gap-6 items-stretch overflow-y-auto">
+    
+    <!-- LEFT SIDEBAR -->
+    <section class="flex flex-col gap-5">
+      <!-- 数据概览 -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            数据概览
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">DATA OVERVIEW</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 relative group">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-6 h-6 rounded bg-blue-500/15 flex items-center justify-center text-cyan-400 text-xs">
+                <i class="fa-solid fa-cube"></i>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">项目总数</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-xl font-bold font-cyber text-slate-100">128</span>
+              <span class="text-[9px] text-emerald-400 font-medium"><i class="fa-solid fa-caret-up"></i> 8 本周</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 relative group">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-6 h-6 rounded bg-amber-500/15 flex items-center justify-center text-amber-400 text-xs">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">成果总数</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-xl font-bold font-cyber text-slate-100">356</span>
+              <span class="text-[9px] text-emerald-400 font-medium"><i class="fa-solid fa-caret-up"></i> 15 本周</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 relative group">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-6 h-6 rounded bg-purple-500/15 flex items-center justify-center text-purple-400 text-xs">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">活动数量</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-xl font-bold font-cyber text-slate-100">42</span>
+              <span class="text-[9px] text-emerald-400 font-medium"><i class="fa-solid fa-caret-up"></i> 6 本周</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 relative group">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-6 h-6 rounded bg-cyan-500/15 flex items-center justify-center text-cyan-400 text-xs">
+                <i class="fa-solid fa-microchip pulse-glow-cyan"></i>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium">在线设备</span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="stat-online-count" class="text-xl font-bold font-cyber text-slate-100">68</span>
+              <span id="stat-online-rate" class="text-[9px] text-amber-400 font-medium">85%</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 hover:bg-cyan-950/40 transition-all duration-300 col-span-2 relative">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-emerald-500/15 flex items-center justify-center text-emerald-400 text-xs">
+                  <i class="fa-solid fa-door-open"></i>
+                </div>
+                <span class="text-[11px] text-slate-400 font-medium">会议室状态</span>
+              </div>
+              <div class="text-[10px] text-slate-400">
+                使用中 <span id="stat-room-using" class="text-amber-400 font-cyber font-bold">2</span> 
+                &nbsp;空闲 <span id="stat-room-vacant" class="text-cyan-400 font-cyber font-bold">1</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span id="stat-room-ratio" class="text-xl font-bold font-cyber text-slate-100">2/3</span>
+              <span class="text-[9px] text-slate-500">已部署多空间高速智能连线协同</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/25 border border-cyan-500/10 rounded-lg p-2.5 hover:bg-cyan-950/40 transition-all duration-300 col-span-2 relative">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-indigo-500/15 flex items-center justify-center text-indigo-400 text-xs">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <span class="text-[11px] text-slate-400 font-medium">本周动态</span>
+              </div>
+              <span class="text-[10px] text-cyan-400 font-bold font-cyber">更新 23 条</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-1.5">
+              <span class="text-xl font-bold font-cyber text-slate-100">23</span>
+              <span class="text-[9px] text-slate-500">条实时记录归档已入链安全存证</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 成果统计与空间使用情况 -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            统计图表
+          </h3>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">STATISTICS & RUNTIME</span>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] text-slate-300 mb-2 flex items-center gap-1.5 font-semibold">
+            <i class="fa-solid fa-chart-column text-cyan-400"></i>
+            成果统计 (近6个月)
+          </h4>
+          <div class="h-32 w-full relative">
+            <canvas id="overviewAchievementsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="border-t border-cyan-950/40 pt-3">
+          <h4 class="text-[11px] text-slate-300 mb-2.5 flex items-center gap-1.5 font-semibold">
+            <i class="fa-solid fa-chart-pie text-cyan-400"></i>
+            空间使用情况 (今日)
+          </h4>
+          <div class="flex items-center justify-between gap-2">
+            <div class="h-28 w-28 relative flex-shrink-0">
+              <canvas id="overviewSpaceUsageChart"></canvas>
+            </div>
+            <div class="flex-1 text-[11px] flex flex-col gap-2 pl-3">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 text-slate-400 font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span>
+                  310实验室
+                </span>
+                <span class="font-cyber font-bold text-slate-200">53%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 text-slate-400 font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                  401会议室
+                </span>
+                <span class="font-cyber font-bold text-slate-200">30%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-1.5 text-slate-400 font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span>
+                  913会议室
+                </span>
+                <span class="font-cyber font-bold text-slate-200">17%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER GRAPHICS CONTAINER (3D Isometric Map) -->
+    <section class="flex flex-col gap-5">
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex-1 flex flex-col relative overflow-hidden min-h-[480px]">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2 mb-3">
+          <div class="flex items-center gap-3">
+            <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+              <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+              空间全景总览
+            </h3>
+            <div class="flex items-center gap-2.5 text-[9px] pl-3 border-l border-cyan-950/80 font-semibold text-slate-400">
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_#00ff66]"></span> 在线</span>
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_6px_#ff9d00]"></span> 使用中</span>
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]"></span> 空闲</span>
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> 离线</span>
+            </div>
+          </div>
+          <span class="text-[10px] text-slate-500 font-cyber font-medium">SPATIAL DIGITAL TWIN</span>
+        </div>
+
+        <!-- Floating Room Detail Tooltip Popup -->
+        <div id="room-detail-popup" class="absolute top-14 left-4 z-20 bg-slate-950/95 border border-cyan-500/50 rounded-lg p-3.5 text-xs w-52 opacity-0 pointer-events-none transition-all duration-300 shadow-[0_0_20px_rgba(0,240,255,0.25)]">
+          <h4 id="popup-title" class="font-bold text-cyan-400 mb-1.5 border-b border-cyan-900 pb-1 flex items-center justify-between">
+            <span>室名</span>
+            <span class="text-[8px] bg-cyan-500/10 text-cyan-400 px-1 rounded font-cyber">ROOM STAT</span>
+          </h4>
+          <div class="flex flex-col gap-1.5 text-slate-300 text-[10px]" id="popup-content"></div>
+          <div class="mt-2 text-[8px] text-slate-500 text-right border-t border-cyan-900/40 pt-1 font-cyber">CLICK GRAPHIC TO FLIP STATE</div>
+        </div>
+
+        <!-- SVG 3D Blueprint Plan -->
+        <div id="blueprint-container" class="flex-1 w-full flex items-center justify-center relative bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.1),transparent_75%)]">
+          <svg viewBox="0 0 850 480" class="w-full h-full max-h-[460px] select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="overviewSvgGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+                <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(0, 240, 255, 0.025)" stroke-width="0.7"/>
+              </pattern>
+              <filter id="overviewHologram" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="1.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#overviewSvgGrid)" />
+
+            <!-- Connecting Corridors/Lines -->
+            <g stroke="rgba(0, 240, 255, 0.35)" stroke-width="2.5" fill="none">
+              <path d="M 280,180 L 530,180" class="flow-line stroke-cyan-400" filter="url(#overviewHologram)"/>
+              <path d="M 280,210 L 400,320" class="flow-line stroke-cyan-400" filter="url(#overviewHologram)"/>
+              <path d="M 530,210 L 410,320" class="flow-line stroke-cyan-400" filter="url(#overviewHologram)"/>
+            </g>
+
+            <!-- Room 310 -->
+            <g id="map-room-310" class="cursor-pointer group">
+              <polygon points="120,170 280,90 350,170 190,250" fill="rgba(0, 240, 255, 0.04)" stroke="rgba(0, 240, 255, 0.4)" stroke-width="1.5" class="transition-all duration-300 group-hover:fill-cyan-500/10 group-hover:stroke-cyan-300" />
+              <line x1="120" y1="170" x2="120" y2="120" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="280" y1="90" x2="280" y2="40" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="350" y1="170" x2="350" y2="120" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="190" y1="250" x2="190" y2="200" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <polygon points="120,120 280,40 350,120 190,200" fill="none" stroke="rgba(0, 240, 255, 0.2)" stroke-width="1" />
+              <polygon points="170,165 240,130 270,160 200,195" fill="none" stroke="rgba(0,240,255,0.15)" stroke-width="1" />
+              <g transform="translate(235, 120)">
+                <rect x="-45" y="-12" width="90" height="24" rx="4" fill="rgba(2,6,19,0.9)" stroke="rgba(0,240,255,0.6)" stroke-width="1" />
+                <text text-anchor="middle" y="5" fill="#e2e8f0" font-size="11" font-weight="bold">310 实验室</text>
+              </g>
+
+              <!-- Device Interactive Nodes in 310 -->
+              <g id="node-310-screen" class="cursor-pointer" onclick="toggleDeviceState('310-screen')">
+                <circle cx="190" cy="150" r="4.5" id="bulb-310-screen" fill="#00ff66" />
+                <rect x="174" y="128" width="32" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-310-screen" stroke-width="0.8" />
+                <text text-anchor="middle" x="190" y="137" fill="#00ff66" id="text-310-screen" font-size="8" class="font-bold">大屏</text>
+              </g>
+              <g id="node-310-robot" class="cursor-pointer" onclick="toggleDeviceState('310-robot')">
+                <circle cx="290" cy="160" r="4.5" id="bulb-310-robot" fill="#00ff66" />
+                <rect x="272" y="138" width="36" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-310-robot" stroke-width="0.8" />
+                <text text-anchor="middle" x="290" y="147" fill="#00ff66" id="text-310-robot" font-size="8" class="font-bold">机器人</text>
+              </g>
+              <g id="node-310-camera" class="cursor-pointer" onclick="toggleDeviceState('310-camera')">
+                <circle cx="150" cy="200" r="4.5" id="bulb-310-camera" fill="#00ff66" />
+                <rect x="132" y="178" width="36" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-310-camera" stroke-width="0.8" />
+                <text text-anchor="middle" x="150" y="187" fill="#00ff66" id="text-310-camera" font-size="8" class="font-bold">摄像头</text>
+              </g>
+              <g id="node-310-printer" class="cursor-pointer" onclick="toggleDeviceState('310-printer')">
+                <circle cx="240" cy="200" r="4.5" id="bulb-310-printer" fill="#ff9d00" class="pulse-glow-cyan" />
+                <rect x="216" y="178" width="48" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#ff9d00" id="rect-310-printer" stroke-width="0.8" />
+                <text text-anchor="middle" x="240" y="187" fill="#ff9d00" id="text-310-printer" font-size="8" class="font-bold">3D打印机</text>
+              </g>
+            </g>
+
+            <!-- Room 401 -->
+            <g id="map-room-401" class="cursor-pointer group">
+              <polygon points="495,170 655,90 725,170 565,250" fill="rgba(0, 240, 255, 0.04)" stroke="rgba(0, 240, 255, 0.4)" stroke-width="1.5" class="transition-all duration-300 group-hover:fill-cyan-500/10 group-hover:stroke-cyan-300" />
+              <line x1="495" y1="170" x2="495" y2="120" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="655" y1="90" x2="655" y2="40" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="725" y1="170" x2="725" y2="120" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="565" y1="250" x2="565" y2="200" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <polygon points="495,120 655,40 725,120 565,200" fill="none" stroke="rgba(0, 240, 255, 0.2)" stroke-width="1" />
+              <polygon points="570,165 620,140 650,165 600,190" fill="none" stroke="rgba(0,240,255,0.12)" stroke-width="1" />
+              <g transform="translate(610, 120)">
+                <rect x="-45" y="-12" width="90" height="24" rx="4" fill="rgba(2,6,19,0.9)" stroke="rgba(0,240,255,0.6)" stroke-width="1" />
+                <text text-anchor="middle" y="5" fill="#e2e8f0" font-size="11" font-weight="bold">401 会议室</text>
+              </g>
+
+              <!-- Device Interactive Nodes in 401 -->
+              <g id="node-401-screen" class="cursor-pointer" onclick="toggleDeviceState('401-screen')">
+                <circle cx="610" cy="150" r="4.5" id="bulb-401-screen" fill="#00ff66" />
+                <rect x="594" y="128" width="32" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-401-screen" stroke-width="0.8" />
+                <text text-anchor="middle" x="610" y="137" fill="#00ff66" id="text-401-screen" font-size="8" class="font-bold">大屏</text>
+              </g>
+              <g id="node-401-terminal" class="cursor-pointer" onclick="toggleDeviceState('401-terminal')">
+                <circle cx="610" cy="200" r="4.5" id="bulb-401-terminal" fill="#ff9d00" />
+                <rect x="586" y="178" width="48" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#ff9d00" id="rect-401-terminal" stroke-width="0.8" />
+                <text text-anchor="middle" x="610" y="187" fill="#ff9d00" id="text-401-terminal" font-size="8" class="font-bold">会议终端</text>
+              </g>
+              <g id="node-401-camera" class="cursor-pointer" onclick="toggleDeviceState('401-camera')">
+                <circle cx="680" cy="180" r="4.5" id="bulb-401-camera" fill="#00ff66" />
+                <rect x="662" y="158" width="36" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-401-camera" stroke-width="0.8" />
+                <text text-anchor="middle" x="680" y="167" fill="#00ff66" id="text-401-camera" font-size="8" class="font-bold">摄像头</text>
+              </g>
+            </g>
+
+            <!-- Room 913 -->
+            <g id="map-room-913" class="cursor-pointer group">
+              <polygon points="305,320 495,250 595,330 405,400" fill="rgba(0, 240, 255, 0.04)" stroke="rgba(0, 240, 255, 0.4)" stroke-width="1.5" class="transition-all duration-300 group-hover:fill-cyan-500/10 group-hover:stroke-cyan-300" />
+              <line x1="305" y1="320" x2="305" y2="270" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="495" y1="250" x2="495" y2="200" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="595" y1="330" x2="595" y2="280" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <line x1="405" y1="400" x2="405" y2="350" stroke="rgba(0, 240, 255, 0.45)" stroke-width="1.2" />
+              <polygon points="305,270 495,200 595,280 405,360" fill="none" stroke="rgba(0, 240, 255, 0.2)" stroke-width="1" />
+              <ellipse cx="450" cy="320" rx="40" ry="18" fill="none" stroke="rgba(0,240,255,0.12)" stroke-width="1" />
+              <g transform="translate(450, 280)">
+                <rect x="-45" y="-12" width="90" height="24" rx="4" fill="rgba(2,6,19,0.9)" stroke="rgba(0,240,255,0.6)" stroke-width="1" />
+                <text text-anchor="middle" y="5" fill="#e2e8f0" font-size="11" font-weight="bold">913 会议室</text>
+              </g>
+
+              <!-- Device Interactive Nodes in 913 -->
+              <g id="node-913-screen" class="cursor-pointer" onclick="toggleDeviceState('913-screen')">
+                <circle cx="540" cy="310" r="4.5" id="bulb-913-screen" fill="#00f0ff" />
+                <rect x="524" y="288" width="32" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00f0ff" id="rect-913-screen" stroke-width="0.8" />
+                <text text-anchor="middle" x="540" y="297" fill="#00f0ff" id="text-913-screen" font-size="8" class="font-bold">大屏</text>
+              </g>
+              <g id="node-913-terminal" class="cursor-pointer" onclick="toggleDeviceState('913-terminal')">
+                <circle cx="450" cy="350" r="4.5" id="bulb-913-terminal" fill="#00f0ff" />
+                <rect x="426" y="328" width="48" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00f0ff" id="rect-913-terminal" stroke-width="0.8" />
+                <text text-anchor="middle" x="450" y="337" fill="#00f0ff" id="text-913-terminal" font-size="8" class="font-bold">会议终端</text>
+              </g>
+              <g id="node-913-camera" class="cursor-pointer" onclick="toggleDeviceState('913-camera')">
+                <circle cx="360" cy="330" r="4.5" id="bulb-913-camera" fill="#00ff66" />
+                <rect x="342" y="308" width="36" height="12" rx="2" fill="rgba(15,23,42,0.9)" stroke="#00ff66" id="rect-913-camera" stroke-width="0.8" />
+                <text text-anchor="middle" x="360" y="317" fill="#00ff66" id="text-913-camera" font-size="8" class="font-bold">摄像头</text>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Floating Map Interactive Buttons -->
+          <div class="absolute bottom-4 left-4 flex flex-col gap-2">
+            <button onclick="mapZoom('in')" class="w-8 h-8 rounded-md bg-slate-900/90 hover:bg-cyan-500/20 text-slate-300 border border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center transition-all shadow-lg">
+              <i class="fa-solid fa-plus text-xs"></i>
+            </button>
+            <button onclick="mapZoom('out')" class="w-8 h-8 rounded-md bg-slate-900/90 hover:bg-cyan-500/20 text-slate-300 border border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center transition-all shadow-lg">
+              <i class="fa-solid fa-minus text-xs"></i>
+            </button>
+          </div>
+
+          <div class="absolute bottom-4 right-4">
+            <button onclick="toggleFullScreen()" class="px-3.5 py-1.5 rounded-md bg-slate-900/90 hover:bg-cyan-500/20 text-slate-300 border border-cyan-500/30 hover:border-cyan-400 text-xs font-semibold flex items-center gap-2 transition-all shadow-lg">
+              <i class="fa-solid fa-expand"></i>
+              <span>全屏查看</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR -->
+    <section class="flex flex-col gap-5">
+      <!-- 项目动态 -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            项目动态
+          </h3>
+          <button onclick="alertModal('项目开发生命周期控制台载入中...')" class="text-[10px] text-cyan-500 hover:text-cyan-300 font-semibold">
+            更多 <i class="fa-solid fa-chevron-right text-[8px]"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-3 max-h-[230px] overflow-y-auto pr-1">
+          <div class="flex flex-col gap-1.5 bg-slate-950/40 p-2.5 rounded border border-cyan-500/5 hover:border-cyan-500/20 transition-all">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]"></span>
+                <span class="text-[11px] font-bold text-slate-200">智能巡检机器人研发</span>
+              </div>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-cyber font-medium">进行中</span>
+            </div>
+            <p class="text-[10px] text-slate-400">完成算法优化与场景测试</p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-slate-950 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-full rounded-full" style="width: 72%"></div>
+              </div>
+              <span class="text-[9px] font-cyber text-cyan-400">72%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5 bg-slate-950/40 p-2.5 rounded border border-cyan-500/5 hover:border-cyan-500/20 transition-all">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_6px_#ff9d00]"></span>
+                <span class="text-[11px] font-bold text-slate-200">实验室环境监测系统</span>
+              </div>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 font-cyber font-medium">待联调</span>
+            </div>
+            <p class="text-[10px] text-slate-400">硬件联调与数窗对接中</p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-slate-950 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500 to-amber-400 h-full rounded-full" style="width: 45%"></div>
+              </div>
+              <span class="text-[9px] font-cyber text-amber-400">45%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5 bg-slate-950/40 p-2.5 rounded border border-cyan-500/5 hover:border-cyan-500/20 transition-all">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]"></span>
+                <span class="text-[11px] font-bold text-slate-200">AI视觉识别平台</span>
+              </div>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-cyber font-medium">进行中</span>
+            </div>
+            <p class="text-[10px] text-slate-400">模型训练与集成完成</p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-slate-950 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-full rounded-full" style="width: 90%"></div>
+              </div>
+              <span class="text-[9px] font-cyber text-cyan-400">90%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 设备状态 -->
+      <div class="cyber-glow-border bg-cyberCard rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-cyan-950/60 pb-2">
+          <h3 class="text-xs font-bold tracking-widest text-cyan-400 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-cyan-400 inline-block"></span>
+            设备状态
+          </h3>
+          <button onclick="alertModal('智能空间全量节点传感器监控屏载入中...')" class="text-[10px] text-cyan-500 hover:text-cyan-300 font-semibold">
+            更多 <i class="fa-solid fa-chevron-right text-[8px]"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-2 max-h-[175px] overflow-y-auto pr-1" id="device-status-list">
+          <!-- State Engine will render items dynamically here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
